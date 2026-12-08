@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Przerwa</title>
+<style>
+  :root{--ink:#111;--acc:#FFC21A;--red:#e3241b;--bg:#fff}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Courier New",Courier,monospace}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5vh;transition:background .4s}
+  body.end{background:var(--acc)}
+  .lbl{font-weight:700;font-size:4.5vh;letter-spacing:.25em;text-transform:uppercase}
+  .tabs{display:flex;gap:1.2vw}
+  .time{pointer-events:none;font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:800;font-size:34vw;line-height:.9;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .back{font-size:3.6vh}
+  .back b{background:var(--acc);padding:0 .3em}
+  body.end .back b{background:#fff}
+  .row{display:flex;gap:1.2vw;flex-wrap:wrap;justify-content:center}
+  button{font-family:inherit;font-weight:700;font-size:2.6vh;padding:1vh 1.6vw;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+  button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  button.sel{background:var(--ink);color:#fff}
+  button.go{background:var(--red);color:#fff;border-color:var(--ink)}
+  .bar{width:70vw;height:1.4vh;border:3px solid var(--ink);background:#fff}
+  .bar i{display:block;height:100%;width:100%;background:var(--red);transition:width .5s linear}
+  .hide{opacity:0;pointer-events:none}
+  body.run .ctrl{opacity:.25;transition:opacity .3s}
+  body.run .ctrl:hover{opacity:1}
+</style>
+</head>
+<body>
+  <div class="lbl" id="lbl">Przerwa 1</div>
+  <div class="tabs ctrl" id="tabs"></div>
+  <div class="time" id="time">10:00</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="back" id="back">&nbsp;</div>
+  <div class="row ctrl" id="dur"></div>
+  <div class="row ctrl">
+    <button class="go" id="go">▶ Start</button>
+    <button id="minus">− 1 min</button>
+    <button id="plus">+ 1 min</button>
+    <button id="reset">↺ Od nowa</button>
+    <button id="fs">⛶ Pełny ekran</button>
+  </div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  let total=10*60, left=total, endAt=null, tick=null, brk=1;
+  const pad=n=>String(n).padStart(2,'0');
+  const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+
+  function draw(){
+    const s=Math.max(0,Math.ceil(left));
+    $('time').textContent=Math.floor(s/60)+':'+pad(s%60);
+    $('bar').style.width=(total?100*s/total:0)+'%';
+    document.title=(s>0?Math.floor(s/60)+':'+pad(s%60)+' · ':'')+'Przerwa '+brk;
+    if(endAt&&s>0)$('back').innerHTML='Wracamy o <b>'+hm(new Date(endAt))+'</b>';
+    else if(s===0)$('back').innerHTML='<b>Wracamy do pracy!</b>';
+    else $('back').innerHTML='Wracamy o <b>'+hm(new Date(Date.now()+s*1000))+'</b>';
+  }
+  function beep(){
+    try{const C=new (window.AudioContext||window.webkitAudioContext)();
+      [0,0.35,0.7].forEach(t=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=880;o.connect(g);g.connect(C.destination);
+        g.gain.setValueAtTime(0.0001,C.currentTime+t);g.gain.exponentialRampToValueAtTime(0.3,C.currentTime+t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,C.currentTime+t+0.3);
+        o.start(C.currentTime+t);o.stop(C.currentTime+t+0.32)})}catch(e){}
+  }
+  function step(){
+    left=(endAt-Date.now())/1000;
+    if(left<=0){left=0;stop();document.body.classList.add('end');beep()}
+    draw();
+  }
+  function start(){
+    if(left<=0)return;
+    endAt=Date.now()+left*1000;tick=setInterval(step,250);
+    document.body.classList.add('run');document.body.classList.remove('end');
+    $('go').textContent='❚❚ Pauza';draw();
+  }
+  function stop(){
+    clearInterval(tick);tick=null;endAt=null;
+    document.body.classList.remove('run');$('go').textContent='▶ Start';
+  }
+  function set(min){stop();total=min*60;left=total;document.body.classList.remove('end');
+    [...$('dur').children].forEach(b=>b.classList.toggle('sel',+b.dataset.m===min));draw()}
+  function shift(sec){
+    left=Math.max(0,left+sec);total=Math.max(total,left);
+    if(endAt)endAt=Date.now()+left*1000;
+    document.body.classList.remove('end');draw();
+  }
+
+  [1,2,3].forEach(k=>{const b=document.createElement('button');b.textContent='Przerwa '+k;if(k===1)b.classList.add('sel');
+    b.onclick=()=>{brk=k;$('lbl').textContent='Przerwa '+k;[...$('tabs').children].forEach(x=>x.classList.toggle('sel',x===b));draw()};$('tabs').appendChild(b)});
+  [5,10,15,20,30].forEach(m=>{const b=document.createElement('button');b.textContent=m+' min';b.dataset.m=m;if(m===10)b.classList.add('sel');b.onclick=()=>set(m);$('dur').appendChild(b)});
+
+  $('go').onclick=()=>tick?(step(),stop(),draw()):start();
+  $('plus').onclick=()=>shift(60);
+  $('minus').onclick=()=>shift(-60);
+  $('reset').onclick=()=>{stop();left=total;document.body.classList.remove('end');draw()};
+  $('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+  document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();$('go').click()}
+    if(e.key==='f'||e.key==='F')$('fs').click();if(e.key==='ArrowUp')shift(60);if(e.key==='ArrowDown')shift(-60)});
+  draw();
+})();
+</script>
+</body>
+</html>
