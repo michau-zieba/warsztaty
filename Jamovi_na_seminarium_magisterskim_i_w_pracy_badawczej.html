@@ -633,6 +633,26 @@ html:not(.static) .static-only{display:none!important}
 .revI:hover{background:#eef3fa}.revI.on{background:#3e6da9;color:#fff}
 .revA{display:flex;flex-direction:column;gap:6px}
 .revA .btn{padding:.1em .55em!important;font-size:.9em!important}
+
+.jwarn{font-weight:700;color:#b5402a}
+.relKey{font-size:.8em;margin:0 0 8px;max-width:none}
+.relPre{gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.relPre button{font-size:.72em}
+.relPre button.sel{background:var(--acc,#FFC21A)}
+
+.swPick{gap:8px;margin:2px 0 10px;flex-wrap:wrap}.swPick button{font-size:.72em}.swPick button.sel{background:var(--acc,#FFC21A)}
+.swGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.swC{border:2px solid var(--ink);background:#fff;padding:10px 12px;font-size:.62em;display:flex;flex-direction:column}
+.swC .jt.jo{min-width:100%}.swT{font-weight:700;font-size:1.25em}.swP{color:#3e6da9;margin:2px 0 6px;min-height:2.6em}
+.swH{width:100%;height:auto;display:block;margin-bottom:4px}.swX{margin:4px 0 0;font-size:1em;line-height:1.35}
+.swV{font-size:.72em;margin-top:12px}
+
+.ctGrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);gap:18px;align-items:start;font-size:.6em}
+.ctGrid .jt.jo{min-width:100%}.ctE{color:#888;font-style:italic}
+.ctT td,.ctT th{vertical-align:top}.ctT td.ctW{white-space:normal!important;font-size:.92em;line-height:1.3;min-width:30ch}
+.ctT th.l{text-align:left!important}
+.ctT tr.msOn td{background:#eaf5ec}.msK{color:#3e6da9;font-weight:700}
+.mmLive{font-size:.68em;line-height:1.45;background:#f3f6fb;border-left:4px solid #3e6da9;padding:6px 10px;margin:6px 0}.mmLive small{display:block;margin-top:4px;color:#555}
 </style>
 
 </head>
@@ -645,9 +665,9 @@ html:not(.static) .static-only{display:none!important}
 <section class="slide" data-title="Start">
  <div class="inner"><div class="title-grid">
   <div style="display:flex;flex-direction:column;gap:22px">
-   <div class="eyebrow">Warsztat dla promotorów i prowadzących seminaria</div>
    <h1 style="font-size:84px;line-height:1.05">Jamovi na seminarium magisterskim<br>i&nbsp;w&nbsp;pracy badawczej</h1>
    <div class="author"><span class="underline">mgr Michał Zięba</span></div>
+   <div class="author" style="font-size:.8em">9.12.2026 r.</div>
   </div>
   <svg id="titleArt" viewBox="0 0 340 260" style="width:340px;max-width:40vw" aria-hidden="true"></svg>
  </div></div>
@@ -811,6 +831,14 @@ html:not(.static) .static-only{display:none!important}
 </section>
 <section class="slide" data-title="Statystyki opisowe"><div class="inner"><div class="kind show">🎤 Pokazuję</div><h2>Statystyki opisowe</h2><div class="alab" data-a="desc"></div></div></section>
 <section class="slide" data-title="Rzetelność skali"><div class="inner"><div class="kind show">🎤 Pokazuję</div><h2>Rzetelność skali (alfa Cronbacha)</h2><div class="alab" data-a="rel"></div></div></section>
+<section class="slide" data-title="Uwaga na podpowiedź">
+ <div class="inner"><div class="kind show">🎤 Pokazuję</div>
+  <h2>Kiedy podpowiedź pod tabelą wprowadza w błąd</h2>
+  <p class="relKey">Skala optymizmu, 6 pozycji. <b>Klucz z podręcznika testu:</b> odwrócone są opt2 i opt4. Pozycja opt5 brzmi: „Nie zdarza mi się wątpić, że wszystko się ułoży”.</p>
+  <div class="relPre row" id="relPre"></div>
+  <div class="alab" data-a="rel2"></div>
+ </div>
+</section>
 <section class="slide k-try" data-title="Ćwiczenie: rzetelność">
  <div class="inner">
   <div class="kind try">🖐 Teraz Państwo (5 min)</div>
@@ -819,6 +847,14 @@ html:not(.static) .static-only{display:none!important}
  </div>
 </section>
 <section class="slide" data-title="Test t"><div class="inner"><div class="kind show">🎤 Pokazuję</div><h2>Test t dla prób niezależnych</h2><div class="alab" data-a="ttest"></div></div></section>
+<section class="slide" data-title="Shapiro-Wilk: gdzie i na czym">
+ <div class="inner"><div class="kind show">🎤 Pokazuję</div>
+  <h2>Test Shapiro-Wilka w statystykach opisowych a w teście t i ANOVA</h2>
+  <div class="row swPick" id="swPick"></div>
+  <div class="swGrid" id="swGrid"></div>
+  <div class="verdict warn swV" id="swV"></div>
+ </div>
+</section>
 <section class="slide" data-title="ANOVA"><div class="inner"><div class="kind show">🎤 Pokazuję</div><h2>Jednoczynnikowa ANOVA</h2><div class="alab" data-a="anova"></div></div></section>
 <section class="slide k-try" data-title="Ćwiczenie: test t i ANOVA">
  <div class="inner">
@@ -829,6 +865,22 @@ html:not(.static) .static-only{display:none!important}
 </section>
 <section class="slide" data-title="Korelacje"><div class="inner"><div class="kind show">🎤 Pokazuję</div><h2>Macierz korelacji</h2><div class="alab" data-a="corr"></div></div></section>
 <section class="slide" data-title="Chi-kwadrat"><div class="inner"><div class="kind show">🎤 Pokazuję</div><h2>Test chi-kwadrat (tabele krzyżowe)</h2><div class="alab" data-a="chi"></div></div></section>
+<section class="slide" data-title="Które testy w tabelach krzyżowych">
+ <div class="inner"><div class="kind show">🎤 Pokazuję</div>
+  <h2>Pięć testów w tabelach krzyżowych: czym się różnią?</h2>
+  <div class="row swPick" id="ctPick"></div>
+  <div class="ctGrid"><div id="ctTab"></div><div id="ctRes"></div></div>
+  <div class="verdict warn swV" id="ctV"></div>
+ </div>
+</section>
+<section class="slide" data-title="Współczynniki w tabelach krzyżowych">
+ <div class="inner"><div class="kind show">🎤 Pokazuję</div>
+  <h2>Współczynniki siły związku: który wybrać?</h2>
+  <div class="row swPick" id="msPick"></div>
+  <div class="ctGrid"><div id="msTab"></div><div id="msRes"></div></div>
+  <div class="verdict warn swV" id="msV"></div>
+ </div>
+</section>
 <section class="slide" data-title="Regresja"><div class="inner"><div class="kind show">🎤 Pokazuję</div><h2>Regresja liniowa</h2><div class="alab" data-a="reg"></div></div></section>
 <section class="slide k-try" data-title="Ćwiczenie: korelacje, χ², regresja">
  <div class="inner">
@@ -840,7 +892,7 @@ html:not(.static) .static-only{display:none!important}
 <section class="slide k-big" data-title="Zadanie samodzielne 1">
  <div class="inner">
   <div class="kind big">🧩 Zadanie do samodzielnej pracy (20 min)</div>
-  <h2>Od surowych danych do rozdziału z wynikami</h2><p style="font-size:.88em">Załóżmy, że studentka przysłała surowe dane z badania. Proszę przygotować wskaźniki, sprawdzić rzetelność skal i zweryfikować trzy hipotezy. Odpowiedzi najlepiej odsłaniać dopiero wtedy, gdy mamy własny wynik.</p>
+  <h2>Od danych do rozdziału z wynikami</h2><p style="font-size:.88em">Załóżmy, że studentka przysłała dane z badania. Wskaźniki samooceny i satysfakcji mamy już policzone we wcześniejszym ćwiczeniu (jeśli zniknęły z pliku, trzeba je odtworzyć). Proszę opisać próbę i zweryfikować trzy hipotezy. Odpowiedzi najlepiej odsłaniać dopiero wtedy, gdy mamy własny wynik.</p>
   <div class="taskBox" data-t="big1" data-min="20"></div>
  </div>
 </section>
@@ -979,10 +1031,11 @@ html:not(.static) .static-only{display:none!important}
   <div class="kind show">🎤 Pokazuję</div><h2>Mediacja bez makra PROCESS (moduł medmod)</h2>
   <div class="lab" style="grid-template-columns:minmax(15em,.8fr) minmax(0,1.6fr)">
    <div class="ctrl">
-    <p style="font-size:.85em">Czy wsparcie społeczne (X) zmniejsza stres (Y) <b>dlatego, że</b> podnosi samoocenę (M)? Suwakami ustawiamy siłę ścieżek w populacji, a program losuje 200 osób i liczy model tak samo jak medmod.</p>
+    <p style="font-size:.85em">Czy związek wsparcia (X) ze stresem (Y) <b>przebiega przez</b> samoocenę (M)? Suwakami ustawiamy siłę ścieżek w populacji, a program losuje 200 osób i liczy model tak samo jak medmod.</p>
     <div class="lbl">ścieżka a: X → M <output id="mdAo"></output></div><input type="range" id="mdA" min="-0.6" max="0.6" step="0.05" value="0.45" aria-label="Ścieżka a">
     <div class="lbl">ścieżka b: M → Y <output id="mdBo"></output></div><input type="range" id="mdB" min="-0.6" max="0.6" step="0.05" value="-0.4" aria-label="Ścieżka b">
     <div class="lbl">ścieżka c': X → Y <output id="mdCo"></output></div><input type="range" id="mdC" min="-0.6" max="0.6" step="0.05" value="-0.1" aria-label="Ścieżka c prim">
+    <div class="mmLive" id="mdLive"></div>
     <div class="row"><button class="btn" type="button" id="mdNew">Losuj nowe osoby</button><label class="chk"><input type="checkbox" id="mdBoot"> bootstrap (1000)</label></div>
    </div>
    <div style="display:flex;flex-direction:column;gap:8px">
@@ -998,16 +1051,17 @@ html:not(.static) .static-only{display:none!important}
   <div class="kind show">🎤 Pokazuję</div><h2>Moderacja bez makra PROCESS (moduł medmod)</h2>
   <div class="lab" style="grid-template-columns:minmax(15em,.8fr) minmax(0,1.6fr)">
    <div class="ctrl">
-    <p style="font-size:.85em">Czy wsparcie (W) łagodzi negatywny wpływ stresu (X) na satysfakcję z życia (Y)? Suwakami ustawiamy efekty w populacji, a program losuje 200 osób i liczy model.</p>
+    <p style="font-size:.85em">Czy siła związku stresu (X) z satysfakcją z życia (Y) zależy od wsparcia (W)? Suwakami ustawiamy efekty w populacji, a program losuje 200 osób i liczy model.</p>
     <div class="lbl">efekt stresu <output id="moXo"></output></div><input type="range" id="moX" min="-0.6" max="0.6" step="0.05" value="-0.4" aria-label="Efekt stresu">
     <div class="lbl">efekt wsparcia <output id="moWo"></output></div><input type="range" id="moW" min="-0.6" max="0.6" step="0.05" value="0.3" aria-label="Efekt wsparcia">
     <div class="lbl">interakcja stres × wsparcie <output id="moIo"></output></div><input type="range" id="moI" min="-0.5" max="0.5" step="0.05" value="0.25" aria-label="Interakcja">
+    <div class="mmLive" id="moLive"></div>
     <div class="row"><button class="btn" type="button" id="moNew">Losuj nowe osoby</button></div>
    </div>
    <div style="display:flex;flex-direction:column;gap:8px">
-    <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start">
+    <div class="two" style="grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px;align-items:start">
      <svg id="moSvg" viewBox="0 0 520 380" role="img" aria-label="Proste nachylenia"></svg>
-     <div class="jres" id="moOut"></div>
+     <div class="jres" id="moOut" style="font-size:.62em"></div>
     </div>
     <div class="verdict" id="moV"></div>
    </div>
@@ -1017,37 +1071,39 @@ html:not(.static) .static-only{display:none!important}
 <section class="slide k-big" data-title="Zadanie samodzielne 2">
  <div class="inner">
   <div class="kind big">🧩 Zadanie do samodzielnej pracy (15 min)</div>
-  <h2>Mediacja i moderacja na naszych danych</h2><p style="font-size:.88em">Przydadzą się wskaźniki samooceny i satysfakcji z poprzedniego zadania.</p>
+  <h2>Mediacja i moderacja na naszych danych</h2><p style="font-size:.88em">Do tego zadania są w bazie cztery zmienne: <b>media</b> (korzystanie z mediów społecznościowych), <b>porownywanie</b> (porównywanie się z innymi), <b>obnizony_nastroj</b> i <b>dobrostan</b>. Wszystkie to wyniki skal od 10 do 50.</p>
   <div class="taskBox" data-t="big2" data-min="15"></div>
  </div>
 </section>
-<section class="slide part" id="sec6" data-title="Część 5: Sprawdzanie analiz i seminarium">
+<section class="slide part" id="sec6" data-title="Część 5: Sprawdzanie analiz studentów">
  <div class="inner" style="justify-content:center">
   <div class="eyebrow">Część 5</div>
-  <h1 style="font-size:2.6em">Sprawdzanie analiz i seminarium</h1>
-  <p style="font-size:1.05em;max-width:46ch">Jak szybciej sprawdzać pliki od studentów i jak wykorzystać Jamovi na seminarium.</p>
+  <h1 style="font-size:2.6em">Sprawdzanie analiz studentów</h1>
+  <p style="font-size:1.05em;max-width:46ch">Jak szybciej sprawdzać pliki od studentów, skoro dane, ustawienia i wyniki są w jednym pliku.</p>
  </div>
 </section>
-<section class="slide" data-title="Sprawdzanie analiz">
+<section class="slide" data-title="Sprawdzanie analiz 1">
  <div class="inner">
-  <div class="kind show">🎤 Pokazuję</div><h2>Plik od studenta: cztery błędy do znalezienia</h2>
-  <p class="hint">Tak wygląda plik .omv przesłany przez studenta: dane, ustawienia i wyniki w jednym miejscu. Proszę klikać to, co budzi wątpliwości. Znalezione błędy: <b id="bugN" style="color:var(--red)">0 / 4</b></p>
-  <div class="bugWin" id="bugWin"></div>
-  <div class="verdict" id="bugV">Z SPSS-a dostalibyśmy osobno plik z danymi i plik z wynikami, a czasem tylko wydruk. Tu wszystko jest w jednym pliku.</div>
+  <div class="kind show">🎤 Pokazuję</div><h2>Plik od studenta 1: cztery błędy do znalezienia</h2>
+  <p class="hint">Tak wygląda plik .omv przesłany przez studenta: dane, ustawienia i wyniki w jednym miejscu. Proszę klikać to, co budzi wątpliwości. Znalezione błędy: <b id="bugN1" style="color:var(--red)">0 / 4</b></p>
+  <div class="bugWin" id="bugWin1"></div>
+  <div class="verdict" id="bugV1">Z SPSS-a dostalibyśmy osobno plik z danymi i plik z wynikami, a czasem tylko wydruk. Tu wszystko jest w jednym pliku.</div>
  </div>
 </section>
-<section class="slide" data-title="Jamovi na seminarium">
+<section class="slide" data-title="Sprawdzanie analiz 2">
  <div class="inner">
-  <div class="kind show">🎤 Pokazuję</div><h2>Jamovi na seminarium</h2>
-  <div class="tabsx" id="semTabs"></div>
-  <div class="semBody" id="semBody"></div>
+  <div class="kind show">🎤 Pokazuję</div><h2>Plik od studenta 2: korelacja i ANOVA</h2>
+  <p class="hint">Drugi plik: wskaźnik, korelacja i porównanie kierunków studiów. Proszę klikać to, co budzi wątpliwości, także fragmenty notatki. Znalezione błędy: <b id="bugN2" style="color:var(--red)">0 / 4</b></p>
+  <div class="bugWin" id="bugWin2"></div>
+  <div class="verdict" id="bugV2">Warto zacząć od danych, potem przejść do tabel, a na końcu do notatki.</div>
  </div>
 </section>
-<section class="slide" data-title="Zapis APA">
+<section class="slide" data-title="Sprawdzanie analiz 3">
  <div class="inner">
-  <div class="kind show">🎤 Pokazuję</div><h2>Który zapis jest zgodny z APA?</h2>
-  <p class="hint">Proszę wskazać poprawny zapis w każdym wierszu. Wynik: <b id="apaS" style="color:var(--red)">0 / 5</b></p>
-  <div id="apaQ" style="display:flex;flex-direction:column;gap:10px"></div>
+  <div class="kind show">🎤 Pokazuję</div><h2>Plik od studenta 3: chi-kwadrat i regresja</h2>
+  <p class="hint">Trzeci plik: pilotaż z tabelą krzyżową i regresja. Proszę klikać to, co budzi wątpliwości, także ikony typów zmiennych. Znalezione błędy: <b id="bugN3" style="color:var(--red)">0 / 4</b></p>
+  <div class="bugWin" id="bugWin3"></div>
+  <div class="verdict" id="bugV3">Ikona w nagłówku kolumny mówi, jak Jamovi traktuje zmienną. To pierwsza rzecz, którą warto sprawdzić.</div>
  </div>
 </section>
 <section class="slide part" id="sec8" data-title="Część 6: Wstęp do R">
@@ -1401,6 +1457,8 @@ const DANE=(function(){const r=RNG(2026);const N=120;const D={plec:[],kierunek:[
   D.satysfakcja.forEach(S=>{const it=[0,1,2,3,4].map(k=>Math.floor(S/5)+(k<S%5?1:0));for(let q=0;q<2;q++){const i=Math.floor(r2.u()*5),j=Math.floor(r2.u()*5);if(i!==j&&it[i]<7&&it[j]>1){it[i]++;it[j]--}}
     for(let k=4;k>0;k--){const j=Math.floor(r2.u()*(k+1));[it[k],it[j]]=[it[j],it[k]]}it.forEach((v,k)=>D['swls'+(k+1)].push(v))});
   window.__DANE=D;return D})();
+/* zmienne do zadania z mediacji i moderacji (te same wartości co w warsztat_jamovi.omv) */
+Object.assign(DANE,{"media":[31,29,34,30,31,30,25,21,19,36,33,37,26,31,41,15,27,29,36,31,29,29,29,31,39,23,24,30,24,27,16,23,29,36,23,39,32,20,24,23,13,25,34,34,24,32,33,32,29,16,21,27,25,21,17,30,36,39,30,25,29,39,50,24,31,44,32,24,31,20,30,32,23,25,26,21,23,23,27,24,30,29,41,31,43,32,32,31,24,32,27,28,33,29,25,33,38,38,27,38,17,16,23,21,34,37,23,23,20,22,18,35,27,38,20,32,33,27,41,29],"porownywanie":[33,42,34,27,18,35,21,19,30,48,36,32,27,31,38,19,31,42,23,20,31,20,26,34,38,28,30,35,35,34,17,18,38,37,39,31,33,27,39,26,21,29,36,35,31,28,39,29,25,33,26,24,28,35,23,27,28,42,28,35,31,35,50,31,28,41,27,27,36,20,35,33,46,26,25,25,30,23,29,23,36,31,38,36,41,27,35,25,12,30,32,40,31,29,34,35,30,42,31,42,18,29,35,28,31,29,26,28,30,31,18,42,37,40,28,45,38,27,33,25],"obnizony_nastroj":[23,37,41,10,25,34,23,29,26,27,36,38,21,28,32,21,18,40,23,29,26,27,23,23,29,23,26,28,34,24,18,35,35,30,36,21,28,21,28,25,17,30,37,28,38,24,27,20,24,32,23,24,21,10,26,15,26,37,27,31,37,26,41,31,17,32,23,22,36,19,33,30,32,27,33,26,33,13,27,29,36,33,36,32,41,22,25,33,27,28,19,34,34,27,25,28,22,19,28,37,25,21,33,24,24,29,19,29,24,19,12,28,33,26,23,38,27,25,21,27],"dobrostan":[23,28,38,27,31,29,28,29,17,36,21,29,32,36,34,28,33,30,34,27,39,33,20,27,34,21,24,30,33,31,24,28,35,35,26,27,30,38,29,33,28,24,30,35,28,30,26,33,23,34,29,33,30,36,36,27,33,33,34,22,33,34,33,24,32,31,28,32,35,34,28,33,31,31,16,20,33,29,36,22,27,21,36,33,38,26,29,27,35,24,40,36,29,33,33,22,32,34,27,22,36,31,23,34,19,40,29,27,25,33,36,32,27,34,39,38,25,31,29,28]});
 const VARS={stres:'stres',wsparcie:'wsparcie',satysfakcja:'satysfakcja',samoocena:'samoocena',wiek:'wiek'};
 
 /* ---------- 1. grafika tytułowa ---------- */
@@ -1414,7 +1472,7 @@ const VARS={stres:'stres',wsparcie:'wsparcie',satysfakcja:'satysfakcja',samoocen
 
 /* ---------- 2. plan ---------- */
 (function(){const P=[['sec1','Jamovi a SPSS','czym się różnią, gdzie szukać procedur, jak otworzyć plik .sav','🎤 🖐'],['sec3','Operacje na danych','filtrowanie, liczenie wskaźników, rekodowanie i dzielenie na grupy','🎤 🖐'],['sec4','Analizy do magisterki','statystyki opisowe, rzetelność, test t, ANOVA, korelacje, chi-kwadrat i regresja','🎤 🖐 🧩'],
-  ['sec5','Mediacja i moderacja','moduły, które zastępują makro PROCESS, i bootstrap krok po kroku','🎤 🖐 🧩'],['sec6','Sprawdzanie analiz i seminarium','jak szybko sprawdzić plik studenta, ćwiczenia na zajęcia i zapis APA','🎤 🖐'],['sec8','Wstęp do R','kod R za analizami w Jamovi i pierwsze polecenia w konsoli','🎤 🖐 🧩']];
+  ['sec5','Mediacja i moderacja','moduły, które zastępują makro PROCESS, i bootstrap krok po kroku','🎤 🖐 🧩'],['sec6','Sprawdzanie analiz studentów','trzy pliki .omv od studentów i błędy do znalezienia w każdym z nich','🎤'],['sec8','Wstęp do R','kod R za analizami w Jamovi i pierwsze polecenia w konsoli','🎤 🖐 🧩']];
   const box=byId('plan');P.forEach(([id,t,d,k],i)=>{const b=mkBtn(`<span class="pn">${i+1}</span><b>${t}</b><small>${d}</small><span class="pk">${k}</span>`,'planBtn',()=>go(slideNo('#'+id)));box.appendChild(b)})})();
 
 /* ---------- 3. porównanie ---------- */
@@ -1494,6 +1552,7 @@ const RIB=[['📊','Eksploracja',[['Statystyki opisowe','Analizuj → Opis staty
 /* ---------- 6. słownik ---------- */
 (function(){const D=[['Częstości (Frequencies)','Eksploracja → Statystyki opisowe → zaznacz Tabele częstości'],['Statystyki opisowe (Descriptives)','Eksploracja → Statystyki opisowe'],['Eksploracja (Explore), test normalności','Eksploracja → Statystyki opisowe → Shapiro-Wilk, Wykres Q-Q'],
   ['Podziel na podzbiory (Split File)','Eksploracja → Statystyki opisowe → pole Podziel według (osobno w każdej analizie)'],['Wybierz obserwacje (Select Cases)','Dane → Filtry'],['Oblicz wartości (Compute)','Dane → Oblicz (nowa zmienna wyliczona)'],
+  ['Zakres zmiennych: SUM(swls1 TO swls5)','Jamovi nie zna zapisu TO. Każdą zmienną wpisujemy po przecinku: SUM(swls1, swls2, swls3, swls4, swls5)'],
   ['Rekoduj na te same lub inne zmienne (Recode)','Dane → Przekształcenie (zmienna przekształcona, warunki rekodowania)'],['Odwracanie pozycji skali','Dane → Przekształcenie: warunki rekodowania albo w Analizie rzetelności: Pozycje odwrócone'],['Kategoryzacja wizualna (Visual Binning)','Dane → Przekształcenie z warunkami (np. jeżeli $source <= 25)'],
   ['Braki danych (Missing Values)','Zmienne → Ustawienia → Braki danych'],['Etykiety wartości (Value Labels)','Zmienne → Ustawienia → Poziomy'],['Wagi (Weight Cases)','Dane → Wagi'],
   ['Test t dla prób niezależnych','Testy t → Test t dla prób niezależnych'],['Test t dla prób zależnych','Testy t → Test t dla prób zależnych'],['Jednoczynnikowa ANOVA (One-Way)','ANOVA → Jednoczynnikowa ANOVA'],['Ogólny model liniowy (GLM Univariate)','ANOVA → ANOVA'],['Powtarzane pomiary (GLM Repeated)','ANOVA → ANOVA z powtarzanymi pomiarami'],
@@ -1502,7 +1561,7 @@ const RIB=[['📊','Eksploracja',[['Statystyki opisowe','Analizuj → Opis staty
   const inp=byId('dictQ'),list=byId('dictList');const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
   function show(){let q=norm(inp.value.trim());if(q.length>6)q=q.slice(0,-2);const R=D.filter(([a,b])=>!q||norm(a+' '+b).includes(q));
     list.innerHTML=R.map(([a,b])=>`<div class="dRow"><span>${esc(a)}</span><span class="path">${esc(b)}</span></div>`).join('')||'<p class="hint">Nic nie znaleziono. Proszę spróbować krótszego fragmentu nazwy.</p>';byId('dictN').textContent=R.length+' z '+D.length}
-  inp.addEventListener('input',show);['rekodowanie','filtr','oblicz','podziel','rzetelność','tabele krzyżowe','PROCESS','regresja'].forEach(w=>byId('dictChips').appendChild(mkBtn(w,'',()=>{inp.value=w;show()})));show()})();
+  inp.addEventListener('input',show);['rekodowanie','filtr','oblicz','SUM','podziel','rzetelność','tabele krzyżowe','PROCESS','regresja'].forEach(w=>byId('dictChips').appendChild(mkBtn(w,'',()=>{inp.value=w;show()})));show()})();
 
 /* ---------- 7. plik .sav i typy zmiennych ---------- */
 (function(){const S=[['☰','Menu w lewym górnym rogu','Klikamy ikonę z trzema kreskami nad wstążką.'],['📂','Otwórz i Przeglądaj','Plik .sav wybieramy jak każdy inny.'],['🏷️','Etykiety nie giną','Etykiety wartości (np. 1 = kobieta) zamieniają się w poziomy zmiennej. Jamovi sam rozpoznaje typ zmiennej, ale warto to sprawdzić.'],['💾','Zapisujemy jako .omv','Od tej chwili dane, ustawienia i wyniki są w jednym pliku. Gdyby trzeba było wrócić do SPSS-a, wystarczy wybrać w menu Eksportuj.']];
@@ -1659,6 +1718,19 @@ function DataLab(host,mode){
     const sp=L.querySelector('.sp');const drawSp=()=>{sp.innerHTML='';['plec','palacy'].forEach(k=>{const on=st.split.includes(k);sp.appendChild(mkBtn((on?'✓ ':'')+k,on?'sel':'',()=>{st.split=on?st.split.filter(x=>x!==k):[...st.split,k];drawSp();render()}))})};drawSp()}
   render()}
 document.querySelectorAll('.dlab').forEach(h=>DataLab(h,h.dataset.mode));
+const OPTD={"opt1":[3,4,2,3,5,3,3,2,3,4,3,5,5,3,5,3,2,3,5,5,2,5,3,1,4,3,3,2,2,4,2,4,3,3,1,2,3,3,2,3,4,3,4,3,2,3,4,3,2,4,5,4,2,4,4,4,1,3,4,2,2,2,5,2,2,4,1,3,5,1,5,2,1,3,4,2,3,3,4,3,2,2,4,4,4,2,3,5,4,1,4,2,2,3,3,3,3,5,2,2,3,5,2,3,5,2,5,4,3,1,3,3,5,3,4,5,3,3,2,4],"opt2":[4,2,4,5,1,2,4,3,3,3,2,2,2,3,2,2,3,3,1,3,3,3,5,5,2,5,3,3,4,1,2,3,5,1,4,3,4,4,4,2,2,3,4,3,2,2,2,3,4,2,2,1,3,1,1,2,4,3,1,4,4,4,2,3,4,2,2,2,1,3,4,3,5,5,1,4,4,2,4,3,4,3,2,3,1,3,2,2,3,4,4,3,2,4,5,4,2,3,3,5,3,1,3,3,1,4,1,2,3,4,2,2,2,3,1,2,2,1,4,3],"opt3":[2,5,2,2,4,3,3,3,3,4,2,3,4,4,5,4,3,2,4,3,2,3,1,3,2,1,3,2,2,4,2,4,2,3,2,4,2,2,4,4,5,2,3,4,3,3,4,2,3,5,4,3,2,4,4,4,3,2,5,3,3,3,3,3,3,3,3,2,5,2,3,2,1,2,4,3,3,2,4,3,1,3,3,4,5,1,3,5,3,2,2,2,2,4,3,4,1,4,2,2,3,5,3,2,5,2,5,3,4,2,3,1,4,3,4,5,4,3,2,4],"opt4":[1,2,4,4,3,3,2,2,3,4,4,2,3,4,2,3,4,3,2,1,3,3,4,3,4,4,2,2,3,1,3,3,2,3,4,3,4,3,2,3,2,4,2,4,2,3,4,3,3,1,3,3,4,2,1,4,4,4,3,4,4,4,1,1,3,2,3,4,3,4,3,2,5,4,3,3,2,2,2,3,3,5,2,1,1,4,3,1,3,2,2,4,3,4,4,3,4,1,4,4,2,1,3,3,1,3,2,3,2,4,3,3,1,1,2,2,3,1,4,2],"opt5":[3,2,3,3,2,1,3,3,4,3,3,1,3,2,1,4,2,3,1,3,2,3,3,3,4,2,3,3,3,3,4,2,1,2,4,5,3,4,5,1,2,3,3,3,3,1,1,2,3,2,3,5,2,2,4,5,3,2,2,1,3,2,3,1,4,5,4,5,4,3,4,3,3,5,4,3,3,2,5,4,2,4,3,3,4,3,3,3,3,5,4,3,4,4,2,1,2,3,4,4,1,4,3,1,2,2,3,2,3,3,1,3,3,1,3,1,3,2,3,2],"opt6":[3,4,3,1,5,5,3,3,4,2,4,5,4,3,5,3,2,2,5,5,3,5,1,2,1,3,2,3,3,5,3,4,4,4,1,1,3,3,3,4,3,2,5,4,5,3,3,3,2,4,4,3,2,5,5,4,2,3,5,2,4,3,4,3,3,4,3,3,4,3,3,1,2,3,5,3,2,3,5,2,1,2,3,4,4,3,5,5,4,2,4,3,2,3,2,3,2,4,3,2,2,5,2,3,5,2,5,4,4,2,4,2,4,3,4,5,1,4,3,5]};
+
+function relRun(o,DS,nm){const it=o.items.length>=2?o.items:o.items.concat(Object.keys(DS).filter(v=>!o.items.includes(v))).slice(0,2);const X=it.map(v=>DS[v].map(x=>o.rev.includes(v)?6-x:x));const k=X.length;
+  const alpha=M=>{const kk=M.length;if(kk<2)return NaN;const tot=M[0].map((_,i)=>M.reduce((s,c)=>s+c[i],0));const sv=M.reduce((s,c)=>s+sdv(c)**2,0);return kk/(kk-1)*(1-sv/sdv(tot)**2)};
+  const restOf=j=>X[0].map((_,i)=>X.reduce((s,c,q)=>q===j?s:s+c[i],0));
+  const a=alpha(X);const tot=X[0].map((_,i)=>X.reduce((s,c)=>s+c[i],0)/k);const neg=it.filter((v,j)=>pearson(X[j],restOf(j))<0);
+  const jn=neg.map(v=>`pozycja „${v}” koreluje ujemnie z całą skalą i prawdopodobnie powinna zostać odwrócona`).join('<br>');
+  let h=jtab('Statystyki rzetelności skali',[''].concat(o.msd?['Średnia','SD']:[]).concat(['α Cronbacha']),[['skala'].concat(o.msd?[fj(mean(tot)),fj(sdv(tot))]:[]).concat([fj(a,3)])],jn?`<span class="jwarn">Uwaga.</span> ${jn}`:'');
+  if(o.ifdrop||o.irc){const rows=it.map((v,j)=>{const r=[v+(o.rev.includes(v)?' ◂':'')];
+    if(o.irc)r.push(fj(pearson(X[j],restOf(j)),3));if(o.ifdrop)r.push(fj(alpha(X.filter((_,q)=>q!==j)),3));return r});
+    h+=jtab('Statystyki rzetelności pozycji',[''].concat(o.irc?['korelacja pozycja–skala']:[]).concat(o.ifdrop?['α, jeśli usunięta']:[]),rows,o.rev.length?'◂ pozycja odwrócona':'')}
+  return {html:h,neg,apa:`Rzetelność skali ${nm} była ${a>=.8?'wysoka':a>=.7?'zadowalająca':'niska'} (α = ${pls(a,2)}).`,
+    r:`jmv::reliability(\n    data = data,\n    vars = vars(${it.join(', ')})${o.rev.length?`,\n    revItems = vars(${o.rev.join(', ')})`:''}${o.msd?',\n    meanScale = TRUE,\n    sdScale = TRUE':''}${o.irc?',\n    itemRestCor = TRUE':''}${o.ifdrop?',\n    alphaItems = TRUE':''})`}}
 
 /* ================= symulator okien analiz ================= */
 function inv(M){const n=M.length;const A=M.map((r,i)=>r.concat(r.map((_,j)=>i===j?1:0)));
@@ -1687,21 +1759,19 @@ const AN={
     return {html:jtab('Statystyki opisowe',[''].concat(g?['']:[]).concat(vs),rows),
       apa:`Średni wynik w zmiennej ${v0} wyniósł <i>M</i> = ${pl(mean(a0))} (<i>SD</i> = ${pl(sdv(a0))}).`,
       r:`jmv::descriptives(\n    data = data,\n    vars = vars(${vs.join(', ')})${g?`,\n    splitBy = ${o.split}`:''}${o.median?'':',\n    median = FALSE'}${o.skew?',\n    skew = TRUE':''}${o.kurt?',\n    kurt = TRUE':''}${o.sw?',\n    sw = TRUE':''})`,
-      spss:'Skośność i kurtozę Jamovi liczy tym samym wzorem co SPSS, więc wyniki są identyczne. Zamiast dzielić plik na podzbiory, przenosimy zmienną do pola Podziel według.'}}},
+      spss:'Skośność i kurtoza wychodzą tak samo jak w SPSS-ie, bo oba programy liczą je tym samym wzorem. Nie trzeba też dzielić pliku na podzbiory. Wystarczy przeciągnąć zmienną grupującą do pola „Podziel według”.'}}},
  rel:{opts:[['items','multi','Pozycje skali',['sam1','sam2','sam3','sam4','sam5','sam6'],['sam1','sam2','sam3','sam4','sam5','sam6']],['rev','revbox','Pozycje odwrócone',['sam2','sam5'],[]],
-   ['ifdrop','chk','α, jeśli pozycja usunięta',1],['irc','chk','Korelacja pozycja-reszta',1],['msd','chk','Średnia i SD skali',0]],
-  run(o){const it=o.items.length>=2?o.items:['sam1','sam2'];const X=it.map(v=>DANE[v].map(x=>o.rev.includes(v)?6-x:x));const n=X[0].length,k=X.length;
-    const alpha=M=>{const kk=M.length;if(kk<2)return NaN;const tot=M[0].map((_,i)=>M.reduce((s,c)=>s+c[i],0));const sv=M.reduce((s,c)=>s+sdv(c)**2,0);return kk/(kk-1)*(1-sv/sdv(tot)**2)};
-    const a=alpha(X);const tot=X[0].map((_,i)=>X.reduce((s,c)=>s+c[i],0)/k);
-    let h=jtab('Statystyki rzetelności skali',[''].concat(o.msd?['Średnia','SD']:[]).concat(['α Cronbacha']),[['skala'].concat(o.msd?[fj(mean(tot)),fj(sdv(tot))]:[]).concat([fj(a,3)])]);
-    if(o.ifdrop||o.irc){const rows=it.map((v,j)=>{const rest=X[0].map((_,i)=>X.reduce((s,c,q)=>q===j?s:s+c[i],0));const r=[v+(o.rev.includes(v)?' ◂':'')];
-      if(o.irc)r.push(fj(pearson(X[j],rest),3));if(o.ifdrop)r.push(fj(alpha(X.filter((_,q)=>q!==j)),3));return r});
-      h+=jtab('Statystyki rzetelności pozycji',[''].concat(o.irc?['korelacja pozycja-reszta']:[]).concat(o.ifdrop?['α, jeśli usunięta']:[]),rows,o.rev.length?'◂ pozycja odwrócona':'')}
-    const neg=it.some((v,j)=>pearson(X[j],X[0].map((_,i)=>X.reduce((s,c,q)=>q===j?s:s+c[i],0)))<0);
-    return {html:h,apa:`Rzetelność skali samooceny była ${a>=.8?'wysoka':a>=.7?'zadowalająca':'niska'} (α = ${pls(a,2)}).`,
-      verdict:neg?'⚠ Dwie pozycje korelują ujemnie z resztą skali i przez to alfa mocno spada. To pytania sam2 i sam5, sformułowane odwrotnie. Wystarczy przenieść je strzałką do pola „Pozycje odwrócone”.':'',
-      r:`jmv::reliability(\n    data = data,\n    vars = vars(${it.join(', ')})${o.rev.length?`,\n    revItems = vars(${o.rev.join(', ')})`:''}${o.msd?',\n    meanScale = TRUE,\n    sdScale = TRUE':''}${o.irc?',\n    itemRestCor = TRUE':''}${o.ifdrop?',\n    alphaItems = TRUE':''})`,
-      spss:'Alfa wychodzi dokładnie taka sama. W SPSS-ie pozycje odwrócone trzeba jednak najpierw ręcznie zrekodować (Przekształcenia → Rekoduj), a dopiero potem liczyć rzetelność. W Jamovi wystarczy przenieść je strzałką do pola „Pozycje odwrócone” w oknie analizy. Do tego dostajemy omegę McDonalda.'}}},
+   ['ifdrop','chk','α, jeśli pozycja usunięta',1],['irc','chk','Korelacja pozycja–skala',1],['msd','chk','Średnia i SD skali',0]],
+  run(o){const out=relRun(o,DANE,'samooceny');const nn=out.neg;
+    out.verdict=nn.length?`⚠ ${nn.length===1?'Pozycja '+nn[0]+' koreluje':'Pozycje '+nn.join(' i ')+' korelują'} ujemnie z resztą skali i przez to alfa mocno spada. To pytania sformułowane odwrotnie. Wystarczy przenieść je strzałką do pola „Pozycje odwrócone”.`:'';
+    out.spss='Alfa wychodzi dokładnie taka sama. Różnica dotyczy pozycji odwróconych. W SPSS-ie najpierw trzeba je zrekodować (Przekształcenia → Rekoduj), a dopiero potem liczyć rzetelność. W Jamovi przenosimy je strzałką do pola „Pozycje odwrócone” i program sam je odwraca. Korelacja pozycja–skala to ten sam współczynnik, który SPSS nazywa Corrected Item-Total Correlation.';return out}},
+ rel2:{opts:[['items','multi','Pozycje skali',['opt1','opt2','opt3','opt4','opt5','opt6'],['opt1','opt2','opt3','opt4','opt5','opt6']],['rev','revbox','Pozycje odwrócone',['opt2','opt4'],[]],
+   ['ifdrop','chk','α, jeśli pozycja usunięta',0],['irc','chk','Korelacja pozycja–skala',1]],
+  run(o){const out=relRun(o,OPTD,'optymizmu');const R=o.rev.slice().sort().join(','),hasAll=['opt1','opt2','opt3','opt4','opt5','opt6'].every(v=>o.items.includes(v));
+    out.verdict=!hasAll?'':R==='opt2,opt4'?'To ustawienie zgadza się z kluczem i tak liczymy wynik. Jamovi nadal podpowiada odwrócenie opt5, ale w kluczu jest to pozycja wprost, więc jej nie odwracamy. Ujemna korelacja mówi tylko tyle, że w tej próbie pozycja słabo działa, prawdopodobnie przez podwójne przeczenie. Warto o tym wspomnieć w pracy, ale klucza nie zmieniamy.'
+      :R==='opt2,opt4,opt5'?'Podpowiedź zniknęła, a alfa wzrosła. Wygląda to na sukces, ale opt5 jest teraz liczona wbrew swojej treści: osoba, która zgadza się z „Nie zdarza mi się wątpić, że wszystko się ułoży”, dostaje <b>mniej</b> punktów optymizmu. Taki wynik trudno obronić w pracy, bo pozycje odwracamy według klucza z podręcznika testu, a nie według podpowiedzi programu.'
+      :R===''?'Jamovi podpowiada odwrócenie trzech pozycji. Zanim to zrobimy, sprawdzamy klucz: w podręczniku odwrócone są tylko opt2 i opt4.':'';
+    out.spss='SPSS niczego nie podpowiada. Ujemną korelację trzeba samemu wypatrzyć w kolumnie Corrected Item-Total Correlation. Zasada się nie zmienia: pozycje odwracamy według klucza, a nie według znaku korelacji.';return out}},
  ttest:{opts:[['dv','one','Zmienna zależna',['stres','satysfakcja','samoocena'],'stres'],['student','chk','Student',1],['welch','chk','Welch',0],['mann','chk','U Manna-Whitneya',0],['es','chk','Wielkość efektu (d Cohena)',0],['desc','chk','Statystyki opisowe',0],['eqv','chk','Test homogeniczności (Levene)',0],['norm','chk','Test normalności',0]],
   run(o){const y=DANE[o.dv],g=DANE.plec;const [[l1,a],[l2,b]]=byGroup(y,g);const ts=tStudent(a,b),tw=tWelch(a,b);const v1=sdv(a)**2,v2=sdv(b)**2,n1=a.length,n2=b.length;
     const sp=Math.sqrt(((n1-1)*v1+(n2-1)*v2)/(n1+n2-2));const dS=(ts.m1-ts.m2)/sp,dW=(ts.m1-ts.m2)/Math.sqrt((v1+v2)/2);const mw=mannW(a,b);
@@ -1715,7 +1785,7 @@ const AN={
     const useW=o.welch&&!o.student;const t=useW?tw:ts,p=tP2(Math.abs(t.t),t.df),d=useW?dW:dS;
     return {html:h,apa:`Kobiety (<i>M</i> = ${pl(ts.m1)}; <i>SD</i> = ${pl(ts.s1)}) i mężczyźni (<i>M</i> = ${pl(ts.m2)}; <i>SD</i> = ${pl(ts.s2)}) ${p<.05?'różnili się istotnie':'nie różnili się istotnie'} pod względem zmiennej ${o.dv}, <i>t</i>(${useW?pl(t.df):t.df}) = ${pl(t.t)}; <i>p</i> ${pv(p)}${o.es?`; <i>d</i> = ${pl(d)}`:''}.`,
       r:`jmv::ttestIS(\n    formula = ${o.dv} ~ plec,\n    data = data${o.student?'':',\n    students = FALSE'}${o.welch?',\n    welchs = TRUE':''}${o.mann?',\n    mann = TRUE':''}${o.norm?',\n    norm = TRUE':''}${o.eqv?',\n    eqv = TRUE':''}${o.es?',\n    effectSize = TRUE':''}${o.desc?',\n    desc = TRUE':''})`,
-      spss:'SPSS zawsze pokazuje oba wiersze (Studenta i Welcha) razem z testem Levene\'a, a w Jamovi zaznaczamy tylko to, czego potrzebujemy. Wartości t, df i p są takie same, a d Cohena SPSS podaje dopiero od wersji 27. Uwaga na test normalności. W SPSS-ie nie ma go w oknie testu t, a w Eksploracji liczy się go osobno w każdej grupie. Jamovi w oknie testu t liczy jeden test Shapiro-Wilka na resztach z obu grup razem (w teście dla prób zależnych na różnicach), więc wynik może wyjść inaczej. Normalność w każdej grupie sprawdzamy w Eksploracji, w polu Podziel według.'}}},
+      spss:'W SPSS-ie zawsze widać oba wiersze, dla testu Studenta i dla testu Welcha, a obok test Levene\'a. W Jamovi zaznacza się tylko to, czego potrzebujemy. Wartości t, df i p wychodzą takie same. d Cohena SPSS podaje dopiero od wersji 27. Trzeba uważać na test normalności. W oknie testu t w SPSS-ie go nie ma, a w Eksploracji liczy się go osobno w każdej grupie. Jamovi w oknie testu t liczy jeden test na resztach z obu grup (przy próbach zależnych na różnicach), więc wynik może wyjść inny. Pokazuję to na następnym slajdzie.'}}},
  anova:{opts:[['welch','chk','Welch (nie zakładaj równości)',1],['fisher','chk','Fisher (zakładaj równość)',0],['desc','chk','Tabela statystyk opisowych',0],['eqv','chk','Test homogeniczności (Levene)',0],['norm','chk','Test normalności',0]],
   run(o){const y=DANE.satysfakcja,g=DANE.kierunek;const G=byGroup(y,g);const A=G.map(x=>x[1]);const f=fFisher(A),w=fWelch(A);const pf=fSf(f.F,f.d1,f.d2),pw=fSf(w.F,w.d1,w.d2);
     const rows=[];if(o.welch)rows.push(['satysfakcja','Welcha',fj(w.F),fj(w.d1,0),fj(w.d2),pj(pw)]);if(o.fisher)rows.push([o.welch?'':'satysfakcja','Fishera',fj(f.F),fj(f.d1,0),fj(f.d2,0),pj(pf)]);
@@ -1726,40 +1796,40 @@ const AN={
     const eta=f.F*f.d1/(f.F*f.d1+f.d2);const useW=o.welch;
     return {html:h,apa:useW?`Kierunek studiów istotnie różnicował satysfakcję z życia, <i>F</i>(${w.d1}; ${pl(w.d2)}) = ${pl(w.F)}; <i>p</i> ${pv(pw)}.`:`Kierunek studiów istotnie różnicował satysfakcję z życia, <i>F</i>(${f.d1}, ${f.d2}) = ${pl(f.F)}; <i>p</i> ${pv(pf)}; η² = ${pl(eta)}.`,
       r:`jmv::anovaOneW(\n    formula = satysfakcja ~ kierunek,\n    data = data${o.welch?'':',\n    welchs = FALSE'}${o.fisher?',\n    fishers = TRUE':''}${o.desc?',\n    desc = TRUE':''}${o.norm?',\n    norm = TRUE':''}${o.eqv?',\n    eqv = TRUE':''})`,
-      spss:'Ważna różnica: jednoczynnikowa ANOVA w Jamovi <b>domyślnie pokazuje test Welcha</b>, a SPSS klasyczny test F Fishera. Studenci często tego nie zauważają i opisują wynik Welcha jak klasyczną ANOVA. Eta-kwadrat i ANOVA z kilkoma czynnikami są w osobnej analizie (ANOVA → ANOVA). Do wyboru są testy post hoc Tukeya i Gamesa-Howella. Test normalności w tym oknie także jest liczony na resztach, a nie w każdej grupie osobno.'}}},
+      spss:'Tu łatwo się pomylić. W SPSS-ie jednoczynnikowa ANOVA pokazuje zwykły test F, a w Jamovi od razu zaznaczony jest test Welcha. Studenci często tego nie zauważają i opisują wynik Welcha tak, jakby to była klasyczna ANOVA. Klasyczny test F pojawi się po zaznaczeniu opcji „Fisher (zakładaj równość)”. W tym oknie nie ma eta-kwadrat. Jeśli go potrzebujemy albo mamy więcej niż jeden czynnik, przechodzimy do ANOVA → ANOVA. Z testów post hoc są tu Tukey i Games-Howell. Test normalności, tak jak w teście t, liczy się na resztach, a nie w każdej grupie osobno.'}}},
  corr:{opts:[['vars','multi','Zmienne',['stres','wsparcie','satysfakcja','samoocena','wiek'],['stres','wsparcie','samoocena','wiek']],['pearson','chk','r Pearsona',1],['spearman','chk','rho Spearmana',0],['flag','chk','Zaznacz istotne korelacje',1],['n','chk','Liczebność',0]],
   run(o){const vs=o.vars.length>=2?o.vars:['stres','wsparcie'];const rows=[];const N=DANE.stres.length;
     const coef=[o.pearson&&['r Pearsona',(x,y)=>pearson(x,y)],o.spearman&&['rho Spearmana',(x,y)=>pearson(ranks(x),ranks(y))]].filter(Boolean);
-    vs.forEach((v,i)=>{coef.forEach(([lab,f],ci)=>{rows.push([ci===0?v:'',lab].concat(vs.map((u,j)=>{if(j>=i)return j===i?'—':'';const r=f(DANE[u],DANE[v]);const p=corP(r,N);return fj(r,3)+(o.flag?(p<.001?'***':p<.01?'**':p<.05?'*':''):'')})));
+    vs.forEach((v,i)=>{coef.forEach(([lab,f],ci)=>{rows.push([ci===0?v:'',lab].concat(vs.map((u,j)=>{if(j>=i)return j===i?'—':'';const r=f(DANE[u],DANE[v]);const p=corP(r,N);return fj(r,2)+(o.flag?(p<.001?'***':p<.01?'**':p<.05?'*':''):'')})));
       rows.push(['','p'].concat(vs.map((u,j)=>j>=i?(j===i?'—':''):pj(corP(f(DANE[u],DANE[v]),N)))))});if(o.n)rows.push(['','N'].concat(vs.map((u,j)=>j>=i?(j===i?'—':''):N)))});
     const r=pearson(DANE.wsparcie,DANE.stres);const sig=[],ns=[];vs.forEach((v,i)=>vs.forEach((u,j)=>{if(j>=i)return;const rr=pearson(DANE[u],DANE[v]);(corP(rr,N)<.05?sig:ns).push(`${u}–${v} (r = ${pls(rr)})`)}));
     const rw=pearson(DANE.wiek,DANE.stres);
     return {note:`<b>Istotne</b> (p &lt; 0,05): ${sig.length?sig.join(', '):'brak'}.<br><b>Nieistotne</b>: ${ns.length?ns.join(', '):'brak'}.${ns.length?' Wiek nie wiąże się ani ze stresem, ani ze wsparciem czy samooceną: współczynniki są bliskie zera, a wszystkie p są powyżej 0,05.':' Proszę dodać zmienną wiek, żeby zobaczyć korelacje nieistotne.'}`,
       html:coef.length?jtab('Macierz korelacji',['',''].concat(vs),rows,o.flag?'* p < .05, ** p < .01, *** p < .001':''):'<p class="hint">Proszę zaznaczyć r Pearsona albo rho Spearmana.</p>',
-      apa:`Wsparcie społeczne korelowało ujemnie ze stresem, <i>r</i>(${N-2}) = ${pls(r)}; <i>p</i> ${pv(corP(r,N))}.${vs.includes('wiek')&&vs.includes('stres')?` Wiek nie korelował istotnie ze stresem, <i>r</i>(${N-2}) = ${pls(rw)}; <i>p</i> ${pv(corP(rw,N))}.`:''}`,
+      apa:`Wsparcie społeczne korelowało ujemnie ze stresem, <i>r</i> = ${pls(r)}; <i>p</i> ${pv(corP(r,N))}.${vs.includes('wiek')&&vs.includes('stres')?` Wiek nie korelował istotnie ze stresem, <i>r</i> = ${pls(rw)}; <i>p</i> ${pv(corP(rw,N))}.`:''}`,
       r:`jmv::corrMatrix(\n    data = data,\n    vars = vars(${vs.join(', ')})${o.pearson?'':',\n    pearson = FALSE'}${o.spearman?',\n    spearman = TRUE':''}${o.flag?',\n    flag = TRUE':''}${o.n?',\n    n = TRUE':''})`,
-      spss:'Współczynniki i wartości p są takie same. Jamovi pokazuje tylko dolną połowę macierzy, więc tabela jest o połowę krótsza. Jednym kliknięciem można też dodać macierz wykresów rozrzutu.'}}},
- chi:{opts:[['rows','one','Wiersze',['plec','kierunek'],'plec'],['exp','chk','Liczebności oczekiwane',0],['pcRow','chk','Procent w wierszu',0],['phi','chk','V Cramera',0],['fisher','chk','Test dokładny Fishera (2 × 2)',0]],
+      spss:'Współczynniki i wartości p wychodzą takie same. Jamovi pokazuje tylko połowę macierzy pod przekątną, więc tabela jest krótsza i czytelniejsza. Jednym kliknięciem można też dodać macierz wykresów rozrzutu.'}}},
+ chi:{opts:[['rows','one','Wiersze',['plec','kierunek'],'plec'],['exp','chk','Liczebności oczekiwane',0],['pcRow','chk','Procent w wierszu',0],['phi','chk','V Cramera',0],['fisher','chk','Dokładny test Fishera',0]],
   run(o){const R=DANE[o.rows],Cc=DANE.palacy;const rl=[...new Set(R)],cl=['tak','nie'];const T=rl.map(a=>cl.map(b=>R.filter((v,i)=>v===a&&Cc[i]===b).length));const N=R.length;
     const rs=T.map(r=>r[0]+r[1]),cs=cl.map((_,j)=>T.reduce((s,r)=>s+r[j],0));let chi=0;T.forEach((r,i)=>r.forEach((v,j)=>{const e=rs[i]*cs[j]/N;chi+=(v-e)**2/e}));const df=(rl.length-1)*(cl.length-1);const p=chiSf(chi,df);
     const rows=[];T.forEach((r,i)=>{rows.push([rl[i],'Obserwowane'].concat(r.map(String)).concat([String(rs[i])]));if(o.exp)rows.push(['','Oczekiwane'].concat(r.map((_,j)=>fj(rs[i]*cs[j]/N))).concat([fj(rs[i])]));
       if(o.pcRow)rows.push(['','% w wierszu'].concat(r.map(v=>fj(100*v/rs[i],1)+' %')).concat(['100 %']))});rows.push(['Razem',''].concat(cs.map(String)).concat([String(N)]));
     let h=jtab('Tabela krzyżowa (kolumny: palacy)',['',''].concat(cl).concat(['Razem']),rows);const tr=[['χ²',fj(chi),df,pj(p)],['N',N,'','']];
-    if(o.fisher&&rl.length===2)tr.push(['Test dokładny Fishera','','',pj(fisher22(T[0][0],T[0][1],T[1][0],T[1][1]))]);
+    if(o.fisher&&rl.length===2)tr.push(['Dokładny test Fishera','','',pj(fisher22(T[0][0],T[0][1],T[1][0],T[1][1]))]);
     h+=jtab('Testy χ²',['','Wartość','df','p'],tr);const V=Math.sqrt(chi/(N*(Math.min(rl.length,2)-1)));if(o.phi)h+=jtab('Miary siły związku',['','Wartość'],[['V Cramera',fj(V,3)]]);
     return {html:h,apa:`${o.rows==='plec'?'Płeć':'Kierunek studiów'} ${p<.05?'wiązał'+(o.rows==='plec'?'a':'')+' się istotnie':'nie wiązał'+(o.rows==='plec'?'a':'')+' się istotnie'} z paleniem papierosów, χ²(${df}, <i>N</i> = ${N}) = ${pl(chi)}; <i>p</i> ${pv(p)}${o.phi?`; <i>V</i> = ${pl(V)}`:''}.`,
       r:`jmv::contTables(\n    formula = ~ ${o.rows}:palacy,\n    data = data${o.exp?',\n    exp = TRUE':''}${o.pcRow?',\n    pcRow = TRUE':''}${o.phi?',\n    phiCra = TRUE':''}${o.fisher?',\n    fisher = TRUE':''})`,
-      spss:'Chi-kwadrat Pearsona wychodzi tak samo. Przy tabeli 2 × 2 SPSS sam dodaje poprawkę Yatesa i test Fishera, a w Jamovi trzeba je zaznaczyć. W tym samym menu jest też test McNemary dla prób zależnych.'}}},
- reg:{opts:[['covs','multi','Predyktory',['samoocena','wsparcie','stres','wiek'],['samoocena','wsparcie']],['std','chk','Standaryzowany estymator (β)',1],['adj','chk','R² skorygowane',0],['ftest','chk','Test F modelu',0],['ci','chk','Przedział ufności 95%',0],['vif','chk','Statystyki kolinearności',0]],
+      spss:'Chi-kwadrat Pearsona wychodzi tak samo. Przy tabeli 2 × 2 SPSS sam dodaje poprawkę Yatesa i dokładny test Fishera, a w Jamovi trzeba je zaznaczyć. W tym samym menu jest też test McNemary dla prób zależnych.'}}},
+ reg:{opts:[['covs','multi','Predyktory',['samoocena','wsparcie','stres','wiek'],['samoocena','wsparcie']],['std','chk','Standaryzowany estymator (β)',1],['adj','chk','R² skorygowane',1],['ftest','chk','Test F modelu',0],['ci','chk','Przedział ufności 95%',0],['vif','chk','Statystyki kolinearności',0]],
   run(o){const cv=o.covs.length?o.covs:['samoocena'];const y=DANE.satysfakcja;const X=cv.map(v=>DANE[v]);const m=ols(y,X);const sy=sdv(y);
     let h=jtab('Miary dopasowania modelu',['Model','R','R²'].concat(o.adj?['R² skor.']:[]).concat(o.ftest?['F','df1','df2','p']:[]),[['1',fj(Math.sqrt(m.R2),3),fj(m.R2,3)].concat(o.adj?[fj(m.adj,3)]:[]).concat(o.ftest?[fj(m.F),m.d1,m.d2,pj(m.pF)]:[])]);
     const tc=tCrit(m.df,.05);const rows=[['Wyraz wolny',fj(m.b[0]),fj(m.se[0])].concat(o.ci?[fj(m.b[0]-tc*m.se[0]),fj(m.b[0]+tc*m.se[0])]:[]).concat([fj(m.t[0]),pj(m.p[0])]).concat(o.std?['']:[])];
     cv.forEach((v,i)=>rows.push([v,fj(m.b[i+1]),fj(m.se[i+1])].concat(o.ci?[fj(m.b[i+1]-tc*m.se[i+1]),fj(m.b[i+1]+tc*m.se[i+1])]:[]).concat([fj(m.t[i+1]),pj(m.p[i+1])]).concat(o.std?[fj(m.b[i+1]*sdv(X[i])/sy)]:[])));
     h+=jtab('Współczynniki modelu: satysfakcja',['Predyktor','Estymator','SE'].concat(o.ci?['Dolny','Górny']:[]).concat(['t','p']).concat(o.std?['Stand. estymator']:[]),rows);
     if(o.vif&&cv.length>1)h+=jtab('Statystyki kolinearności',['','VIF','Tolerancja'],cv.map((v,i)=>{const r2=ols(X[i],X.filter((_,j)=>j!==i)).R2;return [v,fj(1/(1-r2),3),fj(1-r2,3)]}));
-    return {html:h,apa:`Model wyjaśniał ${pl(100*m.R2,1)}% zmienności satysfakcji z życia, <i>F</i>(${m.d1}, ${m.d2}) = ${pl(m.F)}; <i>p</i> ${pv(m.pF)}, <i>R</i>² = ${pl(m.R2)}.`,
+    return {html:h,apa:`Model wyjaśniał ${pl(100*m.adj,1)}% zmienności satysfakcji z życia, <i>F</i>(${m.d1}, ${m.d2}) = ${pl(m.F)}; <i>p</i> ${pv(m.pF)}; skorygowane <i>R</i>² = ${pl(m.adj)}.`,
       r:`jmv::linReg(\n    data = data,\n    dep = satysfakcja,\n    covs = vars(${cv.join(', ')}),\n    blocks = list(list(${cv.map(v=>'"'+v+'"').join(', ')}))${o.adj?',\n    r2Adj = TRUE':''}${o.ftest?',\n    modelTest = TRUE':''}${o.ci?',\n    ci = TRUE':''}${o.std?',\n    stdEst = TRUE':''}${o.vif?',\n    collin = TRUE':''})`,
-      spss:'Współczynniki, błędy standardowe i bety są takie same jak w SPSS-ie. Regresję hierarchiczną ustawiamy w „Blokach modelu”. Zmienne nominalne przenosimy do pola Czynniki, a zmienne zero-jedynkowe Jamovi tworzy sam.'}}}};
+      spss:'Współczynniki, błędy standardowe i bety wychodzą takie same jak w SPSS-ie. Tak samo jak przy SPSS-ie, w pracy podajemy skorygowane R². Regresję hierarchiczną ustawia się w „Blokach modelu”. Zmienne nominalne przeciągamy do pola Czynniki, a zmienne zero-jedynkowe Jamovi tworzy sam.'}}}};
 
 function AnaLab(host,key){const S=AN[key];const o={};S.opts.forEach(([k,t,l,a,b])=>{o[k]=t==='chk'?!!a:t==='multi'||t==='revbox'?b.slice():b});let showR=false;const hooks=[];
   host.innerHTML=`<div class="al"><div class="alL jpanel"></div><div class="alR"><div class="jres"></div><div class="apaL"></div><div class="row"><button type="button" class="btn rbtn">Pokaż kod R</button><button type="button" class="btn sbtn">A w SPSS-ie?</button></div><pre class="rcode" hidden></pre><div class="spssN" hidden></div></div></div>`;
@@ -1779,7 +1849,7 @@ function AnaLab(host,key){const S=AN[key];const o={};S.opts.forEach(([k,t,l,a,b]
   const fitNow=()=>{if(!STATIC&&slides[cur]&&slides[cur].contains(host))fit(slides[cur])};
   function run(){hooks.forEach(f=>f());const out=S.run(o);R.innerHTML=out.html+(out.verdict?`<div class="verdict warn">${out.verdict}</div>`:'')+(out.note?`<div class="verdict good" style="font-size:.8em">${out.note}</div>`:'');A.innerHTML='<b>Zapis APA:</b> '+out.apa;RC.textContent=out.r;SN.innerHTML='<b>A w SPSS-ie?</b> '+out.spss;fitNow()}
   run();return {o,run}}
-document.querySelectorAll('.alab').forEach(h=>AnaLab(h,h.dataset.a));
+document.querySelectorAll('.alab').forEach(h=>{h._al=AnaLab(h,h.dataset.a)});
 (function(){const box=byId('anaNav');[['desc','Statystyki opisowe'],['rel','Rzetelność'],['ttest','Test t'],['anova','ANOVA'],['corr','Korelacje'],['chi','Chi-kwadrat'],['reg','Regresja']].forEach(([k,l])=>box.appendChild(mkBtn(l,'',()=>go(slideNo(`.alab[data-a="${k}"]`)))))})();
 
 /* gdzie na wstążce Jamovi jest dana analiza */
@@ -1790,6 +1860,81 @@ document.querySelectorAll('.alab').forEach(h=>AnaLab(h,h.dataset.a));
     const d=document.createElement('div');d.className='where';
     d.innerHTML=`<div class="whRib">${T.map(t=>`<span class="whI${t===w[0]?' on':''}"><span class="whIc">${JI[t]}</span><span class="whT">${t}</span></span>`).join('')}</div><div class="whP">Analizy → <b>${w[0]}</b> → ${w[1]}</div>`;
     const row=document.createElement('div');row.className='whRow';h2.parentNode.insertBefore(row,h2);row.appendChild(h2);row.appendChild(d)})})();
+
+/* presety: podpowiedź Jamovi a klucz */
+(function(){const box=byId('relPre');if(!box)return;const host=document.querySelector('.alab[data-a="rel2"]');const al=host._al;
+  const P=[['Bez odwracania',[],1],['Tak, jak podpowiada Jamovi',['opt2','opt4','opt5'],1],['Według klucza',['opt2','opt4'],1]];
+  const btns=P.map(([l,rev,keep5])=>{const b=mkBtn(l,'',()=>{const has=al.o.items.includes('opt5');if(!!keep5!==has){const c=[...host.querySelectorAll('.chips button')].find(x=>x.textContent==='opt5');c&&c.click();al.o.items.sort()}
+    al.o.rev=rev.slice();al.run();btns.forEach(x=>x.classList.toggle('sel',x===b))});box.appendChild(b);return b});btns[0].classList.add('sel')})();
+
+/* Shapiro-Wilk: statystyki opisowe a test t */
+(function(){const grid=byId('swGrid');if(!grid)return;const EX={"ex1":[[584,548,636,544,620,678,545,541,554,628,539,504,476,648,634,631,567,588,558,470,476,589,586,500,625,543,719,559,553,615,524,553,508,542,554,498,490,575,616,561,644,621,534,618,510,556,531,490,586,557,518,624,570,567,512],[589,585,679,677,585,652,686,551,568,544,553,577,589,588,517,601,656,559,633,646,663,603,501,616,633,571,610,602,533,577,574,682,686,610,592,582,538,558,654,580,604,532,615,577,553,616,550,646,577,760,655,621,595,605,597]],"ex2":[[499,585,454,501,538,500,465,553,480,483,518,476,720,514,505,484,516,466,501,472,541,554,551,561,502],[571,513,480,540,605,488,495,492,567,399,520,566,455,582,529,470,511,416,469,600,451,601,496,555,502,377,469,510,437,426,520,464,407,462,547,474,551,584,502,438,428,499,548,515,530,476,517,474,482,429,414,473,439,447,537,494,660,551,465,543,520,462,561,457,332,544,466,582,464,435,585,441,511,580,506,496,506,546,456,534,532,628,481,450,540,478,516,507,564,464,495,360,451,584,463]]};
+  const g0=byGroup(DANE.stres,DANE.plec);
+  const SETS=[['stres (baza warsztatowa)',g0,'Wszystkie trzy sposoby prowadzą do tego samego wniosku. Tak jest najczęściej, ale nie zawsze, co widać w dwóch kolejnych przykładach.'],
+    ['Czas reakcji: przykład 1',[['kobieta',EX.ex1[0]],['mężczyzna',EX.ex1[1]]],'W każdej grupie osobno test nie jest istotny, a na resztach jest. Obie grupy są lekko skośne w tę samą stronę. Reszt jest 110, a w każdej grupie tylko 55 wyników, więc test na resztach łatwiej wychwytuje tę niewielką skośność.'],
+    ['Czas reakcji: przykład 2',[['kobieta',EX.ex2[0]],['mężczyzna',EX.ex2[1]]],'Wśród kobiet (25 osób) rozkład jest wyraźnie skośny, a test w tej grupie jest istotny. W teście na resztach te 25 wyników ginie wśród 120, więc test nie jest istotny. Patrząc tylko na wynik z okna testu t, nie zauważymy problemu w jednej z grup.']];
+  const COL=['#e8a33d','#4a7fc1'];
+  const hist=(arrs,cols)=>{const all=[].concat(...arrs);const lo=Math.min(...all),hi=Math.max(...all);const nb=14,bw=(hi-lo)/nb||1;const W=260,H=84;
+    const cnt=arrs.map(a=>{const c=new Array(nb).fill(0);a.forEach(v=>c[Math.min(nb-1,Math.floor((v-lo)/bw))]++);return c});const mx=Math.max(...cnt.map((c,k)=>Math.max(...c)));const bwpx=W/nb;
+    return `<svg viewBox="0 0 ${W} ${H+4}" class="swH" aria-hidden="true">${cnt.map((c,k)=>c.map((v,i)=>`<rect x="${i*bwpx+1+(arrs.length>1?k*bwpx/2:0)}" y="${H-v/mx*H}" width="${(arrs.length>1?bwpx/2:bwpx)-2}" height="${v/mx*H}" fill="${cols[k]}"/>`).join('')).join('')}<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="#333"/></svg>`};
+  const row=(l,a)=>{const s=shapiro(a);return [l,a.length,fj(s.W,3),pj(s.p)]};
+  const pick=byId('swPick');let cur=0;
+  function draw(){const [nm,G,v]=SETS[cur];const all=[].concat(...G.map(g=>g[1]));const res=[].concat(...G.map(([l,a])=>{const m=mean(a);return a.map(x=>x-m)}));
+    const card=(t,path,h,tab,txt)=>`<div class="swC"><div class="swT">${t}</div><div class="swP">${path}</div>${h}${tab}<p class="swX">${txt}</p></div>`;
+    grid.innerHTML=card('Cała próba','Eksploracja → Statystyki opisowe, bez podziału',hist([all],['#9aa3ad']),jtab('Test Shapiro-Wilka',['','N','W','p'],[row('wszyscy',all)]),'Jeden test na wszystkich wynikach. Przy porównywaniu grup nie jest to właściwe sprawdzenie, bo miesza rozkłady obu grup.')
+      +card('W każdej grupie osobno','Eksploracja → Statystyki opisowe, Podziel według: plec',hist(G.map(g=>g[1]),COL),jtab('Test Shapiro-Wilka',['','N','W','p'],G.map(([l,a])=>row(`<span style="color:${COL[G.indexOf(G.find(g=>g[0]===l))]}">■</span> ${l}`,a))),'Osobny test dla kobiet i dla mężczyzn. Tak samo liczy go SPSS w Eksploracji.')
+      +card('Na resztach z obu grup','Testy t → Test t dla prób niezależnych → Test normalności',hist([res],['#7a8a6a']),jtab('Test normalności (Shapiro-Wilk)',['','N','W','p'],[row('reszty',res)]),'Od każdego wyniku odejmujemy średnią jego grupy i łączymy obie grupy w jeden zbiór. Tak samo działa test normalności w ANOVA.');
+    byId('swV').innerHTML=v+'<br><b>W pracy</b> warto napisać, który test normalności podajemy, i spojrzeć na histogramy w grupach, a nie tylko na p. W teście t dla prób zależnych Jamovi liczy ten test na różnicach między pomiarami.';
+    [...pick.children].forEach((b,i)=>b.classList.toggle('sel',i===cur))}
+  SETS.forEach((s,i)=>pick.appendChild(mkBtn(s[0],'',()=>{cur=i;draw()})));draw()})();
+
+/* pięć testów w tabelach krzyżowych */
+(function(){const host=byId('ctRes');if(!host)return;
+  const cnt=(a,b)=>DANE.plec.filter((v,i)=>v===a&&DANE.palacy[i]===b).length;
+  const EX=[['Baza warsztatowa: płeć × palenie (N = 120)',[[cnt('kobieta','tak'),cnt('kobieta','nie')],[cnt('mężczyzna','tak'),cnt('mężczyzna','nie')]]],['Mała próba (N = 20)',[[2,8],[7,3]]]];
+  let cur=0;const pick=byId('ctPick');
+  function draw(){const T=EX[cur][1];const rs=T.map(r=>r[0]+r[1]),cs=[0,1].map(j=>T[0][j]+T[1][j]),N=rs[0]+rs[1];const E=T.map((r,i)=>r.map((_,j)=>rs[i]*cs[j]/N));
+    let chi=0,yat=0,g=0;T.forEach((r,i)=>r.forEach((o,j)=>{const e=E[i][j];chi+=(o-e)**2/e;yat+=Math.max(0,Math.abs(o-e)-.5)**2/e;if(o>0)g+=2*o*Math.log(o/e)}));
+    const p1=T[0][0]/rs[0],p2=T[1][0]/rs[1],pp=cs[0]/N,z=(p1-p2)/Math.sqrt(pp*(1-pp)*(1/rs[0]+1/rs[1]));const pz=chiSf(z*z,1);
+    const minE=Math.min(...E.flat());
+    byId('ctTab').innerHTML=jtab('Tabela krzyżowa',['','pali','nie pali','Razem'],[['kobiety',T[0][0],T[0][1],rs[0]],['',`<span class="ctE">${fj(E[0][0],1)}</span>`,`<span class="ctE">${fj(E[0][1],1)}</span>`,''],['mężczyźni',T[1][0],T[1][1],rs[1]],['',`<span class="ctE">${fj(E[1][0],1)}</span>`,`<span class="ctE">${fj(E[1][1],1)}</span>`,''],['Razem',cs[0],cs[1],N]],'Szarą kursywą: liczebności oczekiwane');
+    const L=[['χ²',fj(chi),1,pj(chiSf(chi,1)),'Podstawowy test chi-kwadrat Pearsona. Działa dla tabel dowolnej wielkości, jeśli liczebności oczekiwane nie są za małe.'],
+      ['χ² poprawka na ciągłość',fj(yat),1,pj(chiSf(yat,1)),'Poprawka Yatesa, tylko dla tabel 2 × 2. Zmniejsza każdą różnicę między liczebnością obserwowaną a oczekiwaną o 0,5, więc wynik jest ostrożniejszy. Często bywa nadmiernie ostrożna.'],
+      ['Wskaźnik wiarygodności',fj(g),1,pj(chiSf(g,1)),'Iloraz wiarygodności (G²). Liczony innym wzorem, ale przy większych próbach daje prawie to samo co χ². W pracach magisterskich rzadko potrzebny.'],
+      ['Dokładny test Fishera','','',pj(fisher22(T[0][0],T[0][1],T[1][0],T[1][1])),'Liczy p dokładnie, bez przybliżenia rozkładem chi-kwadrat. Wybieramy go, gdy liczebności oczekiwane są małe.'],
+      ['Test z dla dwóch proporcji',fj(z),'',pj(pz),'Porównuje dwa odsetki, tu odsetek palących wśród kobiet i wśród mężczyzn. Tylko dla tabel 2 × 2. Daje to samo p co χ², bo z² = χ².']];
+    host.innerHTML=`<table class="jt jo ctT"><thead><tr><th class="l">Opcja w Jamovi</th><th>Wartość</th><th>df</th><th>p</th><th class="l">Czym się różni</th></tr></thead><tbody>${L.map(r=>`<tr><td class="l"><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="l ctW">${r[4]}</td></tr>`).join('')}</tbody></table>`;
+    byId('ctV').innerHTML=(minE>=5?`Wszystkie liczebności oczekiwane są większe niż 5 (najmniejsza: ${pl(minE,1)}), więc wystarczy zwykły χ². Pozostałe testy prowadzą do tego samego wniosku.`
+      :`Najmniejsza liczebność oczekiwana wynosi ${pl(minE,1)}, czyli mniej niż 5. Zwykły χ² i wskaźnik wiarygodności dają tu p &lt; 0,05, a poprawka na ciągłość i test Fishera już nie. Przy tak małych liczebnościach podajemy test Fishera.`)
+      +'<br><b>W pracy</b> zwykle wystarczą dwa: χ², gdy liczebności oczekiwane są wystarczające, i dokładny test Fishera, gdy są za małe.';
+    [...pick.children].forEach((b,i)=>b.classList.toggle('sel',i===cur))}
+  EX.forEach((e,i)=>pick.appendChild(mkBtn(e[0],'',()=>{cur=i;draw()})));draw()})();
+
+/* współczynniki w tabelach krzyżowych */
+(function(){const host=byId('msRes');if(!host)return;
+  const tab=(g,lv)=>lv.map(a=>['tak','nie'].map(b=>DANE[g].filter((v,i)=>v===a&&DANE.palacy[i]===b).length));
+  const EX=[['Nominalne: płeć × palenie (2 × 2)',['kobiety','mężczyźni'],['pali','nie pali'],tab('plec',['kobieta','mężczyzna']),false],
+    ['Nominalne: kierunek × palenie (3 × 2)',['psychologia','pedagogika','zarządzanie'],['pali','nie pali'],tab('kierunek',['psychologia','pedagogika','zarządzanie']),false],
+    ['Porządkowe: wykształcenie × czytanie (3 × 3)',['podstawowe','średnie','wyższe'],['rzadko','czasem','często'],[[16,10,4],[18,20,12],[8,14,18]],true]];
+  let cur=0;const pick=byId('msPick');
+  function draw(){const [nm,RL,CL,T,ord]=EX[cur];const nr=T.length,nc=T[0].length;const rs=T.map(r=>r.reduce((a,b)=>a+b,0)),cs=CL.map((_,j)=>T.reduce((a,r)=>a+r[j],0)),N=rs.reduce((a,b)=>a+b,0);
+    let chi=0;T.forEach((r,i)=>r.forEach((o,j)=>{const e=rs[i]*cs[j]/N;chi+=(o-e)**2/e}));const pchi=chiSf(chi,(nr-1)*(nc-1));
+    const C=Math.sqrt(chi/(chi+N)),V=Math.sqrt(chi/(N*(Math.min(nr,nc)-1))),is22=nr===2&&nc===2;
+    let P=0,Q=0;for(let i=0;i<nr;i++)for(let j=0;j<nc;j++)for(let k=i+1;k<nr;k++)for(let l=0;l<nc;l++){if(l>j)P+=T[i][j]*T[k][l];if(l<j)Q+=T[i][j]*T[k][l]}
+    const n0=N*(N-1)/2,n1=rs.reduce((a,v)=>a+v*(v-1)/2,0),n2=cs.reduce((a,v)=>a+v*(v-1)/2,0);const gam=(P-Q)/(P+Q),tb=(P-Q)/Math.sqrt((n0-n1)*(n0-n2));
+    const xs=[],ys=[];T.forEach((r,i)=>r.forEach((o,j)=>{for(let q=0;q<o;q++){xs.push(i);ys.push(j)}}));const rr=pearson(xs,ys),M2=(N-1)*rr*rr;
+    byId('msTab').innerHTML=jtab('Tabela krzyżowa',[''].concat(CL).concat(['Razem']),T.map((r,i)=>[RL[i]].concat(r).concat([rs[i]])).concat([['Razem'].concat(cs).concat([N])]),`χ²(${(nr-1)*(nc-1)}) = ${fj(chi)}, p ${pj(pchi).startsWith('<')?pj(pchi):'= '+pj(pchi)}`);
+    const L=[['Nominalna','Współczynnik kontyngencji',fj(C,3),'Starsza miara. Nie dochodzi do 1, a jej maksimum zależy od wielkości tabeli, więc trudno porównywać wyniki między tabelami. Rzadko ją podajemy.',false],
+      ['','Phi i V Cramera',(is22?'φ = '+fj(Math.sqrt(chi/N),3)+', ':'')+'V = '+fj(V,3),'Najczęściej podawana miara dla zmiennych nominalnych. V Cramera przyjmuje wartości od 0 do 1 i pasuje do tabel dowolnej wielkości. Phi liczy się tylko dla tabel 2 × 2 i wtedy jest równe V.',!ord],
+      ['Porządkowa','Gamma',ord?fj(gam,3):'—','Dla dwóch zmiennych porządkowych. Mówi o kierunku związku (od −1 do 1). Pomija pary z tymi samymi wartościami, dlatego zwykle wychodzi wyższa niż tau-b.',false],
+      ['','tau-b Kendalla',ord?fj(tb,3):'—','Też dla zmiennych porządkowych i też z kierunkiem. Uwzględnia pary z tymi samymi wartościami, więc jest ostrożniejsza niż gamma. Dobry wybór, gdy obie zmienne są porządkowe.',ord],
+      ['','Test Mantela-Haenszela',ord?`${fj(M2)}, df = 1, p ${pj(chiSf(M2,1)).startsWith('<')?pj(chiSf(M2,1)):'= '+pj(chiSf(M2,1))}`:'—','To nie współczynnik, tylko test. Sprawdza, czy związek między dwiema zmiennymi porządkowymi ma charakter liniowy: im wyżej w jednej zmiennej, tym wyżej (albo niżej) w drugiej.',false]];
+    host.innerHTML=`<table class="jt jo ctT"><thead><tr><th class="l">Zmienne</th><th class="l">Opcja w Jamovi</th><th>Wartość</th><th class="l">Kiedy ją wybrać</th></tr></thead><tbody>${L.map(r=>`<tr${r[4]?' class="msOn"':''}><td class="l msK">${r[0]}</td><td class="l"><b>${r[1]}</b></td><td>${r[2]}</td><td class="l ctW">${r[3]}</td></tr>`).join('')}</tbody></table>`;
+    byId('msV').innerHTML=!ord?(is22?`Obie zmienne są nominalne, a tabela ma wymiary 2 × 2, więc phi i V Cramera mają tę samą wartość (${pl(V)}). Miary porządkowe nie mają tu sensu, bo płci ani palenia nie da się uporządkować.`
+        :`Przy tabeli 3 × 2 phi już nie pasuje, zostaje V Cramera (${pl(V)}). Związek jest bardzo słaby i nieistotny.`)
+      :`Obie zmienne są porządkowe, więc oprócz V Cramera można podać tau-b Kendalla (${pl(tb)}). Tau-b mówi coś, czego V nie mówi: osoby z wyższym wykształceniem częściej czytają. Gamma (${pl(gam)}) jest wyższa, bo pomija pary z tymi samymi wartościami.`;
+    [...pick.children].forEach((b,i)=>b.classList.toggle('sel',i===cur))}
+  EX.forEach((e,i)=>pick.appendChild(mkBtn(e[0],'',()=>{cur=i;draw()})));draw()})();
 
 /* ================= moduły ================= */
 (function(){const M=[['medmod','Mediacja i moderacja','Prosta mediacja i moderacja, czyli odpowiedniki modeli 4 i 1 z PROCESS, również z bootstrapem.','medmod',[['Mediacja'],['Moderacja']]],
@@ -1807,8 +1952,8 @@ document.querySelectorAll('.alab').forEach(h=>AnaLab(h,h.dataset.a));
 
 /* ================= mediacja ================= */
 function genStd(n,r){const a=[];for(let i=0;i<n;i++)a.push(r.n());return a}
-(function(){let seed=11;const S=['A','B','C'].map(k=>byId('md'+k));
-  function draw(){const a=+S[0].value,b=+S[1].value,c=+S[2].value;byId('mdAo').textContent=pls(a);byId('mdBo').textContent=pls(b);byId('mdCo').textContent=pls(c);
+(function(){let seed=45;const S=['A','B','C'].map(k=>byId('md'+k));
+  function draw(){const a=+S[0].value,b=+S[1].value,c=+S[2].value;byId('mdAo').textContent=pls(a);byId('mdBo').textContent=pls(b);byId('mdCo').textContent=pls(c);byId('mdLive').innerHTML=`<b>W populacji:</b><br>efekt pośredni a × b = ${pl(a)} × (${pl(b)}) = <b>${pl(a*b,3)}</b><br>efekt całkowity c = c′ + a × b = ${pl(c)} + (${pl(a*b,3)}) = <b>${pl(c+a*b,3)}</b><br><small>Suwaki a, b i c′ to trzy niezależne ustawienia. Przesunięcie a albo b zmienia efekt pośredni i całkowity, ale nie c′.</small>`;
     const r=RNG(seed);const n=200;const X=genStd(n,r);const M=X.map(x=>a*x+Math.sqrt(Math.max(.05,1-a*a))*r.n());const Y=X.map((x,i)=>c*x+b*M[i]+0.8*r.n());
     const m1=ols(M,[X]),m2=ols(Y,[X,M]),m3=ols(Y,[X]);const ea=m1.b[1],sa=m1.se[1],eb=m2.b[2],sb=m2.se[2],ec=m2.b[1],sc=m2.se[1];const ind=ea*eb,sind=Math.sqrt(ea*ea*sb*sb+eb*eb*sa*sa);const tot=m3.b[1],stt=m3.se[1];
     const z=(e,s)=>e/s,pz=(e,s)=>2*nSf(Math.abs(e/s));let ci='';
@@ -1824,14 +1969,14 @@ function genStd(n,r){const a=[];for(let i=0;i<n;i++)a.push(r.n());return a}
     box(110,195,'wsparcie (X)',C.blue);box(380,50,'samoocena (M)',C.yellow);box(650,195,'stres (Y)',C.red);
     el('text',{x:380,y:225,'text-anchor':'middle','font-size':17,fill:C.soft},svg,`efekt pośredni a × b = ${pls(ind,3)}`);
     const sig=ci?(ci[0]>0||ci[1]<0):pz(ind,sind)<.05;const V=byId('mdV');V.className='verdict '+(sig?'good':'warn');
-    V.innerHTML=(sig?`Efekt pośredni jest <b>istotny</b>${ci?' (przedział bootstrapowy nie obejmuje zera)':''}. Wsparcie wiąże się z niższym stresem <b>za pośrednictwem</b> wyższej samooceny.`:`Efekt pośredni jest <b>nieistotny</b>, więc nie ma podstaw, by mówić o mediacji.`)+
+    V.innerHTML=(sig?`Efekt pośredni jest <b>istotny</b>${ci?' (przedział bootstrapowy nie obejmuje zera)':''}. Większemu wsparciu towarzyszy ${ea>0?'wyższa':'niższa'} samoocena, a ${ea>0?'wyższej':'niższej'} samoocenie ${(ea>0)===(eb>0)?'wyższy':'niższy'} stres. Przez samoocenę większe wsparcie łączy się więc z <b>${ind<0?'niższym':'wyższym'}</b> stresem.`:`Efekt pośredni jest <b>nieistotny</b>, więc nie ma podstaw, by mówić o mediacji.`)+
       (sig&&pz(ec,sc)>=.05?' Efekt bezpośredni jest nieistotny, więc dawniej nazwalibyśmy to „mediacją pełną”.':'')+' W Jamovi: <span class="path">medmod → Mediacja</span>.';
     if(!STATIC&&slides[cur]&&slides[cur].contains(svg))fit(slides[cur])}
   S.forEach(s=>s.addEventListener('input',draw));byId('mdBoot').onchange=draw;byId('mdNew').onclick=()=>{seed++;draw()};draw()})();
 
 /* ================= moderacja ================= */
-(function(){let seed=21;const S=['X','W','I'].map(k=>byId('mo'+k));
-  function draw(){const bx=+S[0].value,bw=+S[1].value,bi=+S[2].value;byId('moXo').textContent=pls(bx);byId('moWo').textContent=pls(bw);byId('moIo').textContent=pls(bi);
+(function(){let seed=16;const S=['X','W','I'].map(k=>byId('mo'+k));
+  function draw(){const bx=+S[0].value,bw=+S[1].value,bi=+S[2].value;byId('moXo').textContent=pls(bx);byId('moWo').textContent=pls(bw);byId('moIo').textContent=pls(bi);byId('moLive').innerHTML=`<b>W populacji nachylenie stresu wynosi:</b><br>przy niskim wsparciu (−1 SD): ${pl(bx)} − ${pl(bi)} = <b>${pl(bx-bi)}</b><br>przy przeciętnym wsparciu: <b>${pl(bx)}</b><br>przy wysokim wsparciu (+1 SD): ${pl(bx)} + ${pl(bi)} = <b>${pl(bx+bi)}</b><br><small>Efekt stresu przesuwa wszystkie trzy nachylenia o tyle samo. Interakcja zmienia tylko to, jak bardzo różnią się między sobą.</small>`;
     const r=RNG(seed);const n=200;const X=genStd(n,r),W=genStd(n,r);const Y=X.map((x,i)=>bx*x+bw*W[i]+bi*x*W[i]+0.8*r.n());
     const mx=mean(X),mw=mean(W),sw=sdv(W);const Xc=X.map(x=>x-mx),Wc=W.map(w=>w-mw);const m=ols(Y,[Xc,Wc,Xc.map((x,i)=>x*Wc[i])]);
     const zp=i=>[fj(m.b[i],3),fj(m.se[i],3),fj(m.t[i]),pj(m.p[i])];
@@ -1853,32 +1998,64 @@ function genStd(n,r){const a=[];for(let i=0;i<n;i++)a.push(r.n());return a}
     if(!STATIC&&slides[cur]&&slides[cur].contains(svg))fit(slides[cur])}
   S.forEach(s=>s.addEventListener('input',draw));byId('moNew').onclick=()=>{seed++;draw()};draw()})();
 
-/* ================= znajdź błędy ================= */
-(function(){const host=byId('bugWin');const found=new Set();
-  const BUG={f:'<b>Filtr wciąż jest włączony</b> (<code>wiek &lt; 30</code>). Student nie wyłączył go po wcześniejszej analizie, więc wszystkie wyniki policzono na 97 osobach zamiast na 120. W Jamovi widać to od razu po zielonej kolumnie filtra na początku tabeli.',
+/* ================= znajdź błędy: trzy pliki od studentów ================= */
+function BugLab(k,BUG,OK,HTML,okExtra){const host=byId('bugWin'+k);if(!host)return;const found=new Set();const n=Object.keys(BUG).length;
+  host.innerHTML=HTML;
+  host.querySelectorAll('.hot,.hotT').forEach(h=>h.onclick=e=>{e.stopPropagation();const V=byId('bugV'+k);
+    if(h.dataset.b){found.add(h.dataset.b);host.querySelectorAll(`[data-b="${h.dataset.b}"]`).forEach(x=>x.classList.add('found'));V.className='verdict good';V.innerHTML=`✔ ${BUG[h.dataset.b]}`;byId('bugN'+k).textContent=found.size+' / '+n;if(found.size===n)V.innerHTML+=' <b>Wszystkie błędy zostały znalezione.</b>'}
+    else{V.className='verdict';V.innerHTML=OK[h.dataset.o]+((okExtra&&okExtra[h.dataset.o])||'')}})}
+(function(){const BUG={f:'<b>Filtr wciąż jest włączony</b> (<code>wiek &lt; 30</code>). Student nie wyłączył go po wcześniejszej analizie, więc wszystkie wyniki policzono na 97 osobach zamiast na 120. W Jamovi widać to od razu po zielonej kolumnie filtra na początku tabeli.',
     s:'<b>Wskaźnik policzono bez odwrócenia pozycji.</b> Formuła <code>MEAN(sam1, sam2, sam3, sam4, sam5, sam6)</code> uśrednia razem z pozostałymi pytania sam2 i sam5, które są sformułowane odwrotnie. Wystarczy kliknąć nagłówek kolumny, żeby to zobaczyć, bez przeszukiwania składni.',
     l:'<b>Test Levene\'a jest istotny</b> (p = .012), a w wynikach jest tylko test t Studenta. Po kliknięciu tabeli otwierają się ustawienia analizy i od razu widać, że Welch nie jest zaznaczony.',
     p:'<b>„p = 0,000” to błąd zapisu.</b> Zgodnie z APA piszemy p &lt; 0,001. Brakuje też wielkości efektu (d Cohena), choć w Jamovi wystarczy jedno kliknięcie.'};
   const OK={d:'Z tymi danymi wszystko w porządku.',o:'Tu akurat wszystko się zgadza.',t:'Statystyki opisowe są w porządku. Problem leży gdzie indziej.'};
-  host.innerHTML=`<div class="bw"><div class="bwData"><table class="jgrid"><thead><tr><th class="rn"></th><th class="fc hot" data-b="f">Filtr 1</th><th class="hot" data-o="d">${ICON.nom}plec</th><th class="hot" data-o="d">${ICON.con}wiek</th><th class="hot" data-o="d">${ICON.ord}sam1</th><th class="hot" data-o="d">${ICON.ord}sam2</th><th class="hot" data-o="d">${ICON.ord}…</th><th class="newc hot" data-b="s">${ICON.calc}samoocena</th><th class="hot" data-o="d">${ICON.con}stres</th></tr></thead><tbody>`+
+  const HTML=`<div class="bw"><div class="bwData"><table class="jgrid"><thead><tr><th class="rn"></th><th class="fc hot" data-b="f">Filtr 1</th><th class="hot" data-o="d">${ICON.nom}plec</th><th class="hot" data-o="d">${ICON.con}wiek</th><th class="hot" data-o="d">${ICON.ord}sam1</th><th class="hot" data-o="d">${ICON.ord}sam2</th><th class="hot" data-o="d">${ICON.ord}…</th><th class="newc hot" data-b="s">${ICON.calc}samoocena</th><th class="hot" data-o="d">${ICON.con}stres</th></tr></thead><tbody>`+
     [['kobieta',23,4,2,'3,33',18],['mężczyzna',31,3,3,'3,00',22],['kobieta',22,5,1,'3,67',15],['kobieta',35,2,4,'2,83',27],['mężczyzna',24,4,2,'3,17',19],['kobieta',21,3,3,'3,00',24]].map((r,i)=>{const on=r[1]<30;return `<tr class="${on?'':'off'}"><td class="rn">${i+1}</td><td class="fc">${on?'<span class="ok">✓</span>':'<span class="no">✗</span>'}</td><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td>…</td><td class="newc num">${r[4]}</td><td class="num">${r[5]}</td></tr>`}).join('')+
     `</tbody></table></div><div class="bwRes"><div class="jtt">Test t dla prób niezależnych</div><table class="jt jo hotT" data-o="o"><thead><tr><th></th><th></th><th>Statystyka</th><th>df</th><th>p</th></tr></thead><tbody><tr><td class="l">stres</td><td>t Studenta</td><td>2.31</td><td>95</td><td>0.023</td></tr></tbody></table>
     <div class="jtt">Test homogeniczności wariancji (Levene)</div><table class="jt jo"><thead><tr><th></th><th>F</th><th>df</th><th>df2</th><th>p</th></tr></thead><tbody><tr class="hot" data-b="l"><td class="l">stres</td><td>6.54</td><td>1</td><td>95</td><td>0.012</td></tr></tbody></table>
     <div class="jtt">Statystyki opisowe w grupach</div><table class="jt jo hot" data-o="t"><thead><tr><th></th><th>Grupa</th><th>N</th><th>Średnia</th><th>SD</th></tr></thead><tbody><tr><td class="l">stres</td><td>kobieta</td><td>55</td><td>21.40</td><td>6.92</td></tr><tr><td></td><td>mężczyzna</td><td>42</td><td>18.24</td><td>4.51</td></tr></tbody></table>
     <div class="note hot" data-b="p">📝 <i>Notatka studenta:</i> Kobiety miały wyższy poziom stresu niż mężczyźni, t(95) = 2,31; p = 0,023. Wsparcie istotnie wiązało się ze stresem (p = 0,000).</div></div></div>`;
-  host.querySelectorAll('.hot,.hotT').forEach(h=>h.onclick=e=>{e.stopPropagation();const V=byId('bugV');
-    if(h.dataset.b){found.add(h.dataset.b);h.classList.add('found');V.className='verdict good';V.innerHTML=`✔ ${BUG[h.dataset.b]}`;byId('bugN').textContent=found.size+' / 4';if(found.size===4)V.innerHTML+=' <b>Wszystkie błędy zostały znalezione.</b>'}
-    else{V.className='verdict';V.innerHTML=OK[h.dataset.o]+(h.dataset.o==='o'?' W Jamovi kliknięcie tabeli otwiera jej ustawienia. Warto sprawdzić, które testy są zaznaczone, i spojrzeć niżej.':'')}})})();
+  BugLab(1,BUG,OK,HTML,{o:' W Jamovi kliknięcie tabeli otwiera jej ustawienia. Warto sprawdzić, które testy są zaznaczone, i spojrzeć niżej.'})})();
+
+/* plik 2: korelacja i ANOVA */
+(function(){
+  const BUG={m:'<b>Brak danych zakodowany jako 99.</b> Sześć osób nie podało wieku i w pliku mają 99, ale nikt nie ustawił tej wartości jako braku danych (Ustawienia zmiennej → Braki danych). Przez to średni wiek wychodzi 27,1 zamiast około 23 lat, a maksimum to 99.',
+    s:'<b>Wskaźnik satysfakcji liczy tylko cztery pytania.</b> Formuła to <code>SUM(swls1, swls2, swls3, swls4)</code>, a skala ma pięć pozycji. Wystarczy kliknąć nagłówek kolumny, żeby zobaczyć formułę.',
+    w:'<b>Wynik Welcha opisany jak klasyczna ANOVA.</b> W tabeli jest F Welcha z df2 = 76,12, a w notatce student podał df = 117, czyli stopnie swobody klasycznego testu F. Trzeba zdecydować, który test raportujemy, i podać jego własne stopnie swobody.',
+    c:'<b>Wniosek przyczynowy z korelacji.</b> Z korelacji nie wynika, że stres <i>obniża</i> satysfakcję. Można napisać, że wyższy stres wiązał się z niższą satysfakcją.'};
+  const OK={d:'Te dane wyglądają w porządku.',k:'Macierz korelacji jest w porządku: wartości i p zgadzają się z notatką.',t:'Pozostałe statystyki opisowe są w porządku.'};
+  const HTML=`<div class="bw"><div class="bwData"><table class="jgrid"><thead><tr><th class="rn"></th><th class="hot" data-o="d">${ICON.nom}plec</th><th class="hot" data-o="d">${ICON.con}wiek</th><th class="hot" data-o="d">${ICON.nom}kierunek</th><th class="hot" data-o="d">${ICON.ord}swls1</th><th class="hot" data-o="d">${ICON.ord}…</th><th class="newc hot" data-b="s">${ICON.calc}satysfakcja</th><th class="hot" data-o="d">${ICON.con}stres</th></tr></thead><tbody>`+
+    [['kobieta',22,'psychologia',5,24,17],['mężczyzna',24,'pedagogika',4,19,23],['kobieta',99,'zarządzanie',6,26,15],['kobieta',21,'psychologia',3,14,28],['mężczyzna',25,'zarządzanie',5,21,20],['kobieta',23,'pedagogika',4,18,22]].map((r,i)=>`<tr><td class="rn">${i+1}</td><td>${r[0]}</td><td class="num${r[1]===99?' hot" data-b="m':''}">${r[1]}</td><td>${r[2]}</td><td class="num">${r[3]}</td><td>…</td><td class="newc num">${r[4]}</td><td class="num">${r[5]}</td></tr>`).join('')+
+    `</tbody></table></div><div class="bwRes"><div class="jtt">Statystyki opisowe</div><table class="jt jo"><thead><tr><th></th><th>wiek</th><th>stres</th></tr></thead><tbody><tr class="hot" data-o="t"><td class="l">N</td><td>120</td><td>120</td></tr><tr class="hot" data-b="m"><td class="l">Średnia</td><td>27.1</td><td>20.07</td></tr><tr class="hot" data-b="m"><td class="l">Maksimum</td><td>99</td><td>36</td></tr></tbody></table>
+    <div class="jtt">Macierz korelacji</div><table class="jt jo hotT" data-o="k"><thead><tr><th></th><th></th><th>satysfakcja</th></tr></thead><tbody><tr><td class="l">stres</td><td>r Pearsona</td><td>−0.32</td></tr><tr><td></td><td>p</td><td>&lt; .001</td></tr></tbody></table>
+    <div class="jtt">Jednoczynnikowa ANOVA (Welch)</div><table class="jt jo"><thead><tr><th></th><th>F</th><th>df1</th><th>df2</th><th>p</th></tr></thead><tbody><tr class="hot" data-b="w"><td class="l">satysfakcja</td><td>3.41</td><td>2</td><td>76.12</td><td>0.038</td></tr></tbody></table>
+    <div class="note">📝 <i>Notatka studenta:</i> <span class="hot" data-b="w">Kierunek studiów różnicował satysfakcję, F(2, 117) = 3,41; p = 0,038.</span> <span class="hot" data-b="c">Stres obniża satysfakcję z życia, r = −0,32; p &lt; 0,001.</span></div></div></div>`;
+  BugLab(2,BUG,OK,HTML)})();
+
+/* plik 3: chi-kwadrat i regresja */
+(function(){
+  const BUG={e:'<b>Za małe liczebności oczekiwane.</b> W pilotażu było tylko 24 osoby i większość liczebności oczekiwanych jest mniejsza niż 5. Zamiast χ² trzeba tu podać dokładny test Fishera.',
+    t:'<b>Zły typ zmiennej.</b> Wykształcenie (1 = podstawowe, 2 = średnie, 3 = wyższe) ma ikonę zmiennej ciągłej, więc w regresji trafiło do pola Zmienne ciągłe i jest traktowane jak liczba. To zmienna porządkowa: trzeba zmienić jej typ i dodać ją jako czynnik.',
+    r:'<b>Podane zwykłe R² zamiast skorygowanego.</b> W tabeli skorygowane R² to 0,50, a student napisał 52%. W pracy podajemy skorygowane R².',
+    h:'<b>„Hipoteza została potwierdzona”.</b> Jeden wynik nie potwierdza hipotezy. Lepiej napisać, że wyniki są zgodne z hipotezą.'};
+  const OK={d:'Te dane wyglądają w porządku.',o:'Liczebności obserwowane same w sobie są w porządku. Warto spojrzeć na wiersz niżej.',c:'Współczynniki regresji są policzone poprawnie. Problem leży gdzie indziej.'};
+  const HTML=`<div class="bw"><div class="bwData"><table class="jgrid"><thead><tr><th class="rn"></th><th class="hot" data-o="d">${ICON.nom}plec</th><th class="hot" data-b="t">${ICON.con}wyksztalcenie</th><th class="hot" data-o="d">${ICON.nom}palacy</th><th class="hot" data-o="d">${ICON.con}samoocena</th><th class="hot" data-o="d">${ICON.con}satysfakcja</th></tr></thead><tbody>`+
+    [['kobieta',3,'nie','3,50',24],['mężczyzna',2,'tak','2,67',18],['kobieta',1,'nie','3,17',21],['kobieta',3,'tak','2,83',17],['mężczyzna',2,'nie','3,33',23],['kobieta',2,'nie','2,50',16]].map((r,i)=>`<tr><td class="rn">${i+1}</td><td>${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td></tr>`).join('')+
+    `</tbody></table></div><div class="bwRes"><div class="jtt">Tabela krzyżowa (pilotaż, N = 24)</div><table class="jt jo"><thead><tr><th></th><th></th><th>pali</th><th>nie pali</th></tr></thead><tbody><tr class="hot" data-o="o"><td class="l">kobiety</td><td>Obserwowane</td><td>2</td><td>12</td></tr><tr class="hot" data-b="e"><td></td><td>Oczekiwane</td><td>3.5</td><td>10.5</td></tr><tr class="hot" data-o="o"><td class="l">mężczyźni</td><td>Obserwowane</td><td>4</td><td>6</td></tr><tr class="hot" data-b="e"><td></td><td>Oczekiwane</td><td>2.5</td><td>7.5</td></tr></tbody></table>
+    <div class="jtt">Miary dopasowania modelu</div><table class="jt jo"><thead><tr><th>Model</th><th>R</th><th>R²</th><th>Skorygowane R²</th></tr></thead><tbody><tr class="hot" data-b="r"><td class="l">1</td><td>0.72</td><td>0.52</td><td>0.50</td></tr></tbody></table>
+    <div class="jtt">Współczynniki modelu: satysfakcja</div><table class="jt jo hotT" data-o="c"><thead><tr><th>Predyktor</th><th>Estymator</th><th>p</th></tr></thead><tbody><tr><td class="l">samoocena</td><td>4.12</td><td>&lt; .001</td></tr><tr><td class="l">wyksztalcenie</td><td>0.85</td><td>0.214</td></tr></tbody></table>
+    <div class="note">📝 <i>Notatka studenta:</i> <span class="hot" data-b="e">Płeć nie wiązała się istotnie z paleniem, χ²(1, N = 24) = 2,06; p = 0,151.</span> <span class="hot" data-b="r">Model wyjaśniał 52% zmienności satysfakcji (R² = 0,52).</span> <span class="hot" data-b="h">Hipoteza H2 została potwierdzona.</span></div></div></div>`;
+  BugLab(3,BUG,OK,HTML)})();
 
 /* ================= seminarium ================= */
-(function(){const body=byId('semBody');let dig=3,pf='j';
+(function(){const body=byId('semBody');if(!body)return;let dig=3,pf='j';
   const TABS=[['data','Przykładowe zbiory danych',()=>{const E=[['Big 5','cechy osobowości z Wielkiej Piątki, ok. 500 osób','Dobry do ćwiczenia korelacji, rzetelności i prostej regresji.'],['Tooth Growth','długość zębów świnek morskich (suplement i dawka)','Świetny pierwszy przykład dwuczynnikowej ANOVA i interakcji.'],['Bugs','odraza do owadów, kilka pomiarów u tych samych osób','Przydaje się do ANOVA z powtarzanym pomiarem i do rozmowy o brakach danych.'],['Własne dane','plik .omv z poprzedniego rocznika','Studenci od pierwszych zajęć pracują na prawdziwych danych z psychologii.']];
       body.innerHTML=`<p class="hint">Przykładowe zbiory są w menu <span class="path">☰ → Otwórz → Przykłady</span>. Po kliknięciu karty pojawi się propozycja ćwiczenia.</p><div class="cards3 ex4">${E.map((e,i)=>`<button type="button" class="flip" data-i="${i}"><span class="fr"><b>${e[0]}</b><small>${e[1]}</small></span><span class="bk">${e[2]}</span></button>`).join('')}</div>`;
       body.querySelectorAll('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'))}],
     ['ex','Ćwiczenie na 10 minut',()=>{const X=[['1. Filtr i opis','Zostaw w analizie tylko osoby palące i podaj ich średni stres.','Najpierw filtr <code>palacy == "tak"</code> (Dane → Filtry), potem Eksploracja → Statystyki opisowe.'],['2. Wskaźnik','Policz wskaźnik samooceny z sześciu pytań. Uwaga na sam2 i sam5!','Najpierw odwracamy sam2 i sam5 przekształceniem z warunkami rekodowania (5→1, 4→2, 2→4, 1→5), potem liczymy średnią funkcją <code>MEAN(…)</code>.'],['3. Raport APA','Porównaj stres kobiet i mężczyzn i zapisz wynik zgodnie z APA.','W teście t zaznaczamy Welcha, d Cohena i statystyki opisowe. Zapis: t(df) = …; p = …; d = ….']];
       body.innerHTML=`<div class="cards3">${X.map(x=>`<div class="box s-yellow exc"><b>${x[0]}</b><p style="font-size:.85em">${x[1]}</p><button type="button" class="btn">Pokaż rozwiązanie</button><p class="sol" hidden style="font-size:.8em">${x[2]}</p></div>`).join('')}</div><p class="hint">Przykładowe krótkie zadania dla studentów. Student oddaje jeden plik .omv, w którym prowadzący widzi zarówno dane, jak i wyniki.</p>`;
       body.querySelectorAll('.exc .btn').forEach(b=>b.onclick=()=>{const s=b.nextElementSibling;s.hidden=!s.hidden;b.textContent=s.hidden?'Pokaż rozwiązanie':'Ukryj';fitS()})}],
-    ['es','Wielkości efektu',()=>{body.innerHTML=jtab('Gdzie zaznaczyć wielkość efektu',['Analiza','Opcja w Jamovi','Miara'],[['Test t','Dodatkowe statystyki → Wielkość efektu','d Cohena'],['Test U Manna-Whitneya','Dodatkowe statystyki → Wielkość efektu','korelacja rangowo-dwuseryjna'],['ANOVA (ANOVA → ANOVA)','Wielkość efektu','η², η²p, ω²'],['Kruskal-Wallis','Wielkość efektu','ε²'],['Tabele krzyżowe','Statystyki → Phi i V Cramera','V Cramera'],['Regresja liniowa','Współczynniki modelu → Standaryzowany estymator','β, R²'],['Korelacje','sam współczynnik jest wielkością efektu','r, rho']])+'<p class="hint">APA 7 wymaga podawania wielkości efektu przy każdym teście. W Jamovi wystarczy zaznaczyć jedno pole.</p>'}],
+    ['es','Wielkości efektu',()=>{body.innerHTML=jtab('Gdzie zaznaczyć wielkość efektu',['Analiza','Opcja w Jamovi','Miara'],[['Test t','Dodatkowe statystyki → Wielkość efektu','d Cohena'],['Test U Manna-Whitneya','Dodatkowe statystyki → Wielkość efektu','korelacja rangowo-dwuseryjna'],['ANOVA (ANOVA → ANOVA)','Wielkość efektu','η², η²p, ω²'],['Kruskal-Wallis','Wielkość efektu','ε²'],['Tabele krzyżowe','Statystyki → Phi i V Cramera','V Cramera'],['Regresja liniowa','Współczynniki modelu → Standaryzowany estymator','β, skorygowane R²'],['Korelacje','sam współczynnik jest wielkością efektu','r, rho']])+'<p class="hint">APA 7 wymaga podawania wielkości efektu przy każdym teście. W Jamovi wystarczy zaznaczyć jedno pole.</p>'}],
     ['fmt','Format tabel',()=>{const draw=()=>{const val=[[2.30876,.0231],[0.41234,.00004]];const f=v=>v.toFixed(dig);const fp=p=>pf==='j'?(p<.001?'< .001':p.toFixed(3)):p.toFixed(dig);
         body.querySelector('.fmtOut').innerHTML=jtab('Test t dla prób niezależnych',['','','Statystyka','df','p'],[['stres','t Studenta',f(val[0][0]),'95',fp(val[0][1])],['satysfakcja','t Studenta',f(val[1][0]),'95',fp(val[1][1])]])};
       body.innerHTML=`<div class="two" style="align-items:start"><div style="display:flex;flex-direction:column;gap:10px"><p>Wygląd liczb ustawiamy raz, w menu pod trzema kropkami (<b>Wyniki</b>), i działa to na wszystkie tabele.</p><div class="hint">Liczba miejsc po przecinku</div><div class="chips dg"></div><div class="hint">Wartości p</div><div class="chips pf"></div>
@@ -1891,9 +2068,9 @@ function genStd(n,r){const a=[];for(let i=0;i<n;i++)a.push(r.n());return a}
 (function(){const Q=[['t-test',['t(95) = 2,31; p = 0,023; d = 0,47','t = 2.31, p < 0.05','T(95)=2,31 p=0,023'],0,'W nawiasie podajemy stopnie swobody, a dalej dokładne p i wielkość efektu. Symbole statystyk piszemy kursywą.'],
   ['p bardzo małe',['p = 0,000','p < 0,001','p = 0'],1,'Wartość p nigdy nie jest równa zeru. Jamovi pokazuje w takiej sytuacji „< .001”.'],
   ['ANOVA Welcha',['F(2, 117) = 5,12','F(2; 76,34) = 5,12; p = 0,008','F = 5,12 (p istotne)'],1,'W teście Welcha drugie df prawie zawsze ma część po przecinku.'],
-  ['korelacja',['r = −0,42; p < 0,001','r(118) = −0,42; p < 0,001','R = −42%'],1,'Przy korelacji w nawiasie podajemy stopnie swobody, czyli N − 2.'],
+  ['korelacja',['r = −0,42; p < 0,001','r = −0,42 (istotne)','R = −42%'],0,'Przy korelacji wystarczy samo r i dokładne p. Współczynnik r nie jest procentem.'],
   ['chi-kwadrat',['χ²(1, N = 120) = 6,05; p = 0,014; V = 0,22','chi2 = 6,05 istotne','χ² = 6,05; p = 0,014'],0,'Przy chi-kwadrat w nawiasie podajemy df i N, a na końcu V Cramera.']];
-  const box=byId('apaQ');let ok=0;Q.forEach(([t,o,a,why])=>{const d=document.createElement('div');d.className='hq';d.innerHTML=`<b style="font-size:.85em">${t}</b><div class="chips"></div><small></small>`;const ch=d.querySelector('.chips');let done=false;
+  const box=byId('apaQ');if(!box)return;let ok=0;Q.forEach(([t,o,a,why])=>{const d=document.createElement('div');d.className='hq';d.innerHTML=`<b style="font-size:.85em">${t}</b><div class="chips"></div><small></small>`;const ch=d.querySelector('.chips');let done=false;
     o.forEach((x,i)=>ch.appendChild(mkBtn(esc(x),'',function(){ch.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b===this));d.className='hq '+(i===a?'ok':'no');d.querySelector('small').textContent=(i===a?'✔ ':'✘ ')+why;if(!done){done=true;if(i===a){ok++;byId('apaS').textContent=ok+' / '+Q.length}}})));box.appendChild(d)})})();
 
 /* ================= tryb składni ================= */
@@ -1989,18 +2166,20 @@ const ANS=(function(){const D=DANE;const pick=(v,g,l)=>v.filter((_,i)=>g[i]===l)
   const reg=ols(D.satysfakcja,[D.samoocena,D.wsparcie,D.stres]);const sdY=sdv(D.satysfakcja);const beta=[D.samoocena,D.wsparcie,D.stres].map((x,i)=>reg.b[i+1]*sdv(x)/sdY);
   /* mediacja i moderacja: błędy standardowe ML jak w medmod (lavaan) */
   const ml=(m,n)=>m.se.map(s=>s*Math.sqrt(m.df/n));
-  const mA=ols(D.samoocena,[D.wsparcie]),mB=ols(D.stres,[D.wsparcie,D.samoocena]),mC=ols(D.stres,[D.wsparcie]);const sA=ml(mA,N),sB=ml(mB,N),sC=ml(mC,N);
+  const mA=ols(D.porownywanie,[D.media]),mB=ols(D.obnizony_nastroj,[D.media,D.porownywanie]),mC=ols(D.obnizony_nastroj,[D.media]);const sA=ml(mA,N),sB=ml(mB,N),sC=ml(mC,N);
   const a=mA.b[1],b=mB.b[2],c=mB.b[1],ind=a*b,sInd=Math.sqrt(a*a*sB[2]**2+b*b*sA[1]**2);const zp=(e,s)=>2*nSf(Math.abs(e/s));
-  const W=D.wsparcie,X=D.stres;const mo=ols(D.satysfakcja,[X,W,X.map((x,i)=>x*W[i])]);const sMo=ml(mo,N);const mw=mean(W),sw=sdv(W);
-  const slope=w0=>{const Wc=W.map(v=>v-w0);const m=ols(D.satysfakcja,[X,Wc,X.map((x,i)=>x*Wc[i])]);const s=ml(m,N);return [m.b[1],zp(m.b[1],s[1])]};
+  const W=D.wsparcie,X=D.stres;const mo=ols(D.dobrostan,[X,W,X.map((x,i)=>x*W[i])]);const sMo=ml(mo,N);const mw=mean(W),sw=sdv(W);
+  const slope=w0=>{const Wc=W.map(v=>v-w0);const m=ols(D.dobrostan,[X,Wc,X.map((x,i)=>x*Wc[i])]);const s=ml(m,N);return [m.b[1],zp(m.b[1],s[1]),w0]};
   const sl=[mw-sw,mw,mw+sw].map(slope);
   return {nPal:P.length,stresPal:mean(pick(D.stres,D.palacy,'tak')),sdPal:sdv(pick(D.stres,D.palacy,'tak')),satM:mean(D.satysfakcja),satSD:sdv(D.satysfakcja),samM:mean(D.samoocena),samSD:sdv(D.samoocena),sam1:D.samoocena[0],
     stK:[mean(K),sdv(K),K.length],stM:[mean(M),sdv(M),M.length],aSam:alpha(samItems),aSamRaw:alpha(samRaw),aSwls:alpha([1,2,3,4,5].map(j=>D['swls'+j])),
     L,tw,ts,dW,Lp,tp,tps,P:[mean(P),sdv(P)],NP:[mean(NP),sdv(NP)],fw,ff,La,G:G.map(g=>[mean(g),sdv(g)]),r1,r2,N,chi,V,pal,reg,beta,
+    reg2:ols(D.satysfakcja,[D.samoocena,D.wsparcie]),nK:D.plec.filter(v=>v==='kobieta').length,wiek:[mean(D.wiek),sdv(D.wiek),Math.min(...D.wiek),Math.max(...D.wiek)],
+    dsc:['samoocena','satysfakcja','stres','wsparcie'].map(k=>[k,mean(D[k]),sdv(D[k]),skewG(D[k]),kurtG(D[k])]),
     a,b,c,ind,sInd,pA:zp(a,sA[1]),pB:zp(b,sB[2]),pC:zp(c,sB[1]),pInd:zp(ind,sInd),tot:mC.b[1],pTot:zp(mC.b[1],sC[1]),moI:mo.b[3],pMoI:zp(mo.b[3],sMo[3]),sl}})();
 
 const TASKS={
- start:[['Proszę otworzyć w Jamovi plik <b>warsztat_jamovi.omv</b> (☰ → Otwórz → Przeglądaj).','W pliku jest 120 osób i 20 zmiennych: płeć, wiek, kierunek studiów, palenie, sześć pytań o samoocenę, pięć pytań o satysfakcję z życia, stres i wsparcie.'],
+ start:[['Proszę otworzyć w Jamovi plik <b>warsztat_jamovi.omv</b> (☰ → Otwórz → Przeglądaj).','W pliku jest 120 osób. Oprócz numeru osoby są tam: płeć, wiek, kierunek studiów, palenie, sześć pytań o samoocenę, pięć pytań o satysfakcję z życia, stres i wsparcie, a na końcu cztery zmienne do zadania z mediacji i moderacji.'],
    ['Proszę przyjrzeć się ikonkom przy nazwach zmiennych. Które zmienne są nominalne, które porządkowe, a które ciągłe?','Płeć, kierunek i palenie są nominalne. Pytania sam1–sam6 i swls1–swls5 są porządkowe, a wiek, stres i wsparcie ciągłe.'],
    ['Proszę dwukrotnie kliknąć nagłówek kolumny <b>plec</b>. Co zawiera pole Poziomy?','Dwa poziomy: kobieta i mężczyzna. Tu zmienia się etykiety i kolejność kategorii, tak jak w etykietach wartości w SPSS-ie.']],
  ops1:[['Proszę ustawić filtr, który zostawi w analizie tylko osoby palące. Ile ich jest?',()=>`Zostają ${ANS.nPal} osoby ze ${ANS.N}. Formuła filtra to <code>palacy == "tak"</code>.`],
@@ -2016,28 +2195,28 @@ const TASKS={
    ['A jaka jest alfa dla skali satysfakcji z życia (swls1–swls5)?',()=>`α = ${pl(ANS.aSwls)}. Tu nie ma pytań odwróconych.`]],
  an2:[['Czy kobiety i mężczyźni różnią się poziomem stresu? Proszę zaznaczyć test Levene\'a, test Welcha i d Cohena. Który wynik należy odczytać?',()=>`Test Levene\'a jest nieistotny (<i>F</i>(1, 118) = ${pl(ANS.L.F)}; <i>p</i> ${pv(ANS.L.p)}), więc wystarczy test Studenta: <i>t</i>(${ANS.ts.df}) = ${pl(ANS.ts.t)}; <i>p</i> ${pv(tP2(Math.abs(ANS.ts.t),ANS.ts.df))}; <i>d</i> = ${pl(ANS.dW)}. Welch daje tu niemal identyczny wynik. Kobiety deklarują wyższy poziom stresu niż mężczyźni.`],
    ['Czy satysfakcja z życia różni się w zależności od kierunku studiów? Proszę użyć jednoczynnikowej ANOVA.',()=>`Tak: <i>F</i>(2; ${pl(ANS.fw.d2)}) = ${pl(ANS.fw.F)}; <i>p</i> ${pv(fSf(ANS.fw.F,2,ANS.fw.d2))}. Proszę zwrócić uwagę, że Jamovi domyślnie pokazuje test Welcha, a nie klasyczny test F.`]],
- an3:[['Jaki jest związek wsparcia ze stresem?',()=>`Związek jest ujemny i umiarkowanie silny: <i>r</i>(118) = ${pls(ANS.r2)}; <i>p</i> ${pv(corP(ANS.r2,ANS.N))}. Osoby z większym wsparciem deklarują mniej stresu.`],
+ an3:[['Jaki jest związek wsparcia ze stresem?',()=>`Związek jest ujemny i umiarkowanie silny: <i>r</i> = ${pls(ANS.r2)}; <i>p</i> ${pv(corP(ANS.r2,ANS.N))}. Osoby z większym wsparciem deklarują mniej stresu.`],
    ['Czy płeć wiąże się z paleniem? Proszę zaznaczyć również V Cramera.',()=>`χ²(1, <i>N</i> = 120) = ${pl(ANS.chi)}; <i>p</i> ${pv(chiSf(ANS.chi,1))}; <i>V</i> = ${pl(ANS.V)}. Mężczyźni wyraźnie częściej deklarują palenie (${ANS.pal[1][0]} z ${ANS.pal[1][0]+ANS.pal[1][1]}) niż kobiety (${ANS.pal[0][0]} z ${ANS.pal[0][0]+ANS.pal[0][1]}).`],
-   ['Proszę przeprowadzić regresję, w której satysfakcję przewidują samoocena, wsparcie i stres. Jaką część zmienności satysfakcji wyjaśnia model?',()=>`Około ${Math.round(100*ANS.reg.R2)}% (<i>R</i>² = ${pl(ANS.reg.R2)}; <i>F</i>(3, 116) = ${pl(ANS.reg.F)}; <i>p</i> ${pv(ANS.reg.pF)}).`]],
- big1:[['<b>Krok 1. Wskaźniki.</b> Proszę odwrócić sam2 i sam5, a następnie policzyć <b>samoocenę</b> (średnia z sześciu pytań) i <b>satysfakcję</b> (suma swls1–swls5).',()=>`Średnia samoocena to ${pl(ANS.samM)}, a średnia satysfakcja ${pl(ANS.satM)}.`],
-   ['<b>Krok 2. Rzetelność.</b> Jaka jest rzetelność obu skal?',()=>`Obie są rzetelne: samoocena α = ${pl(ANS.aSam)}, satysfakcja α = ${pl(ANS.aSwls)}.`],
+   ['Proszę przeprowadzić regresję, w której satysfakcję przewidują samoocena, wsparcie i stres. Jaką część zmienności satysfakcji wyjaśnia model?',()=>`Około ${Math.round(100*ANS.reg.adj)}% (skorygowane <i>R</i>² = ${pl(ANS.reg.adj)}; <i>F</i>(3, 116) = ${pl(ANS.reg.F)}; <i>p</i> ${pv(ANS.reg.pF)}).`]],
+ big1:[['<b>Krok 1. Opis próby.</b> Ile jest w próbie kobiet i mężczyzn, w jakim wieku są badani (<i>M</i>, <i>SD</i>, najmłodsza i najstarsza osoba) i ile osób pali? Przydadzą się tabele częstości w statystykach opisowych.',()=>`W badaniu wzięło udział ${ANS.N} osób: ${ANS.nK} kobiet i ${ANS.N-ANS.nK} mężczyzn, w wieku od ${ANS.wiek[2]} do ${ANS.wiek[3]} lat (<i>M</i> = ${pl(ANS.wiek[0])}; <i>SD</i> = ${pl(ANS.wiek[1])}). Pali ${ANS.nPal} ${ANS.nPal%10>=2&&ANS.nPal%10<=4&&(ANS.nPal%100<12||ANS.nPal%100>14)?'osoby':'osób'} (${pl(100*ANS.nPal/ANS.N,1)}%).`],
+   ['<b>Krok 2. Rozkłady.</b> Proszę przygotować jedną tabelę ze średnią, odchyleniem standardowym, skośnością i kurtozą dla samooceny, satysfakcji, stresu i wsparcia. Czy któryś rozkład wyraźnie odbiega od normalnego?',()=>`<table class="jt jo" style="font-size:.9em;min-width:0"><thead><tr><th></th><th><i>M</i></th><th><i>SD</i></th><th>Skośność</th><th>Kurtoza</th></tr></thead><tbody>${ANS.dsc.map(([k,m,s,sk,ku])=>`<tr><td class="l">${k}</td><td>${pl(m)}</td><td>${pl(s)}</td><td>${pls(sk)}</td><td>${pls(ku)}</td></tr>`).join('')}</tbody></table>Nie. Skośność i kurtoza są we wszystkich zmiennych bliskie zera, więc żaden rozkład nie budzi wątpliwości.`],
    ['<b>H1.</b> Osoby palące są mniej zadowolone z życia niż niepalące. Proszę sprawdzić założenia i dobrać test.',()=>`Levene: <i>p</i> ${pv(ANS.Lp.p)}. Palący: <i>M</i> = ${pl(ANS.P[0])}; niepalący: <i>M</i> = ${pl(ANS.NP[0])}. ${ANS.Lp.p<.05?'Welch':'Student'}: <i>t</i>(${ANS.Lp.p<.05?pl(ANS.tp.df):ANS.tps.df}) = ${pl(ANS.Lp.p<.05?ANS.tp.t:ANS.tps.t)}; <i>p</i> ${pv(ANS.Lp.p<.05?tP2(Math.abs(ANS.tp.t),ANS.tp.df):tP2(Math.abs(ANS.tps.t),ANS.tps.df))}. Wyniki nie dają wsparcia dla hipotezy: palący i niepalący są podobnie zadowoleni z życia.`],
-   ['<b>H2.</b> Im wyższa samoocena, tym większa satysfakcja z życia.',()=>`Wyniki są zgodne z hipotezą, a związek jest silny: <i>r</i>(118) = ${pls(ANS.r1)}; <i>p</i> ${pv(corP(ANS.r1,ANS.N))}.`],
-   ['<b>H3.</b> Samoocena, wsparcie i stres pozwalają przewidzieć satysfakcję. Który z nich ma największe znaczenie?',()=>`<i>R</i>² = ${pl(ANS.reg.R2)}. β: samoocena ${pls(ANS.beta[0])} (<i>p</i> ${pv(ANS.reg.p[1])}), wsparcie ${pls(ANS.beta[1])} (<i>p</i> ${pv(ANS.reg.p[2])}), stres ${pls(ANS.beta[2])} (<i>p</i> ${pv(ANS.reg.p[3])}). Najsilniejszym predyktorem jest samoocena, a stres po uwzględnieniu pozostałych zmiennych przestaje być istotny.`],
-   ['<b>Na koniec.</b> Proszę zapisać wynik H1 zgodnie z APA i porównać go z zapisem osoby obok.','Przykładowy zapis: Osoby palące (<i>M</i> = …; <i>SD</i> = …) nie różniły się istotnie od niepalących (<i>M</i> = …; <i>SD</i> = …) pod względem satysfakcji z życia, <i>t</i>(118) = …; <i>p</i> = …; <i>d</i> = ….']],
+   ['<b>H2.</b> Im wyższa samoocena, tym większa satysfakcja z życia.',()=>`Wyniki są zgodne z hipotezą, a związek jest silny: <i>r</i> = ${pls(ANS.r1)}; <i>p</i> ${pv(corP(ANS.r1,ANS.N))}.`],
+   ['<b>H3.</b> Stres pozwala przewidzieć satysfakcję z życia także po uwzględnieniu samooceny i wsparcia. Proszę wpisać samoocenę i wsparcie do pierwszego bloku regresji, a stres do drugiego.',()=>{const d=ANS.reg.R2-ANS.reg2.R2,F=d/((1-ANS.reg.R2)/ANS.reg.df),p=fSf(F,1,ANS.reg.df);return `Po dodaniu stresu <i>R</i>² rośnie tylko nieznacznie (Δ<i>R</i>² = ${pl(d,3)}; <i>F</i>(1, ${ANS.reg.df}) = ${pl(F)}; <i>p</i> ${pv(p)}). Wyniki nie dają wsparcia dla hipotezy: gdy samoocena i wsparcie są już w modelu, stres nie poprawia istotnie przewidywania satysfakcji.`}]],
  mod1:[['Proszę zainstalować moduł <b>medmod</b> (przycisk + Moduły w prawym górnym rogu, potem biblioteka jamovi).','Na wstążce pojawi się nowa zakładka medmod z dwiema analizami: Mediacja i Moderacja.']],
- big2:[['<b>Mediacja.</b> Czy wsparcie (X) zmniejsza stres (Y) dlatego, że podnosi samoocenę (M)? Proszę podać ścieżki a i b oraz efekt pośredni.',()=>`a = ${pls(ANS.a,3)} (<i>p</i> ${pv(ANS.pA)}); b = ${pls(ANS.b,3)} (<i>p</i> ${pv(ANS.pB)}); efekt pośredni = ${pls(ANS.ind,3)} (<i>p</i> ${pv(ANS.pInd)}).`],
-   ['Ile wynoszą efekt bezpośredni i całkowity? Jak opisać ten wynik słowami?',()=>`bezpośredni c' = ${pls(ANS.c,3)} (<i>p</i> ${pv(ANS.pC)}); całkowity = ${pls(ANS.tot,3)} (<i>p</i> ${pv(ANS.pTot)}). ${ANS.pInd<.05?'Efekt pośredni jest istotny, więc część związku wsparcia ze stresem przebiega przez samoocenę. Efekt bezpośredni też jest istotny, a więc wsparcie wiąże się ze stresem także w inny sposób.':'Efekt pośredni jest nieistotny.'}`],
-   ['Proszę zaznaczyć <b>Bootstrap</b> w opcjach estymatora. Czy przedział ufności efektu pośredniego obejmuje zero?','Nie obejmuje, więc efekt pośredni jest istotny. Granice przedziału mogą się nieco różnić między komputerami, bo bootstrap za każdym razem losuje próby od nowa.'],
-   ['<b>Moderacja.</b> Czy wsparcie (W) wpływa na to, jak silnie stres (X) wiąże się z satysfakcją (Y)?',()=>`interakcja = ${pls(ANS.moI,3)}; <i>p</i> ${pv(ANS.pMoI)}. ${ANS.pMoI<.05?'Moderacja istotna.':'Interakcja jest nieistotna, więc nie ma podstaw, by twierdzić, że wsparcie zmienia siłę związku stresu z satysfakcją.'}`],
-   ['Proszę odczytać proste nachylenia dla niskiego, przeciętnego i wysokiego wsparcia.',()=>`−1 SD: ${pls(ANS.sl[0][0],3)}; średnia: ${pls(ANS.sl[1][0],3)}; +1 SD: ${pls(ANS.sl[2][0],3)}.`]],
+ big2:[['<b>Mediacja.</b> Czy związek korzystania z mediów społecznościowych (X: media) z obniżonym nastrojem (Y: obnizony_nastroj) przebiega przez porównywanie się z innymi (M: porownywanie)? Proszę podać ścieżki a i b oraz efekt pośredni.',()=>`a = ${pls(ANS.a,3)} (<i>p</i> ${pv(ANS.pA)}): osoby, które więcej korzystają z mediów społecznościowych, częściej porównują się z innymi. b = ${pls(ANS.b,3)} (<i>p</i> ${pv(ANS.pB)}): przy tym samym korzystaniu z mediów osoby, które częściej się porównują, mają bardziej obniżony nastrój. Efekt pośredni a × b = ${pls(ANS.ind,3)} (<i>p</i> ${pv(ANS.pInd)}).`],
+   ['Ile wynoszą efekt bezpośredni i całkowity? Jaka część związku przebiega przez porównywanie się?',()=>`Całkowity c = ${pls(ANS.tot,3)} (<i>p</i> ${pv(ANS.pTot)}), bezpośredni c′ = ${pls(ANS.c,3)} (<i>p</i> ${pv(ANS.pC)}). Około ${Math.round(100*ANS.ind/ANS.tot)}% związku przebiega przez porównywanie się (${pl(ANS.ind,3)} z ${pl(ANS.tot,3)}). Efekt bezpośredni jest nieistotny: przy tym samym poziomie porównywania się korzystanie z mediów nie wiąże się już istotnie z nastrojem.`],
+   ['Proszę zaznaczyć <b>Bootstrap</b> w opcjach estymatora. Czy przedział ufności efektu pośredniego obejmuje zero?','Nie obejmuje. Przedział wynosi mniej więcej od 0,13 do 0,36, więc efekt pośredni jest istotny. Granice mogą się nieco różnić między komputerami, bo bootstrap za każdym razem losuje próby od nowa.'],
+   ['<b>Moderacja.</b> Czy siła związku stresu (X: stres) z dobrostanem (Y: dobrostan) zależy od wsparcia (W: wsparcie)?',()=>`Interakcja = ${pls(ANS.moI,3)}; <i>p</i> ${pv(ANS.pMoI)}. ${ANS.pMoI<.05?'Moderacja jest istotna. Interakcja jest dodatnia, a związek stresu z dobrostanem ujemny, więc z każdym punktem wsparcia ten ujemny związek słabnie.':'Interakcja jest nieistotna.'}`],
+   ['Proszę odczytać proste nachylenia dla niskiego, przeciętnego i wysokiego wsparcia. Co z nich wynika?',()=>`${[['−1 SD',0],['średnia',1],['+1 SD',2]].map(([l,k])=>`${l} (wsparcie ${pl(ANS.sl[k][2],1)}): ${pls(ANS.sl[k][0],3)} (<i>p</i> ${pv(ANS.sl[k][1])})`).join('; ')}. Przy niskim wsparciu stres wyraźnie wiąże się z niższym dobrostanem, a przy wysokim tego związku praktycznie nie ma.`],
+   ['Proszę zaznaczyć wykres prostych nachyleń. Jak wyglądają linie?','Wszystkie trzy opadają, ale coraz łagodniej: najbardziej stroma jest linia dla niskiego wsparcia, a linia dla wysokiego wsparcia jest prawie płaska. Linie, które nie są równoległe, to obraz moderacji.']],
  r1:[['Proszę włączyć <b>Tryb składni</b> (trzy kropki w prawym górnym rogu) i porównać testem t poziom stresu kobiet i mężczyzn.','Nad tabelą pojawi się polecenie <code>jmv::ttestIS(formula = stres ~ plec, data = data, …)</code>. To jest kod R tej analizy.'],
    ['Proszę zaznaczyć test Welcha i d Cohena. Co zmieniło się w kodzie?','Doszły dwa argumenty: <code>welchs = TRUE</code> i <code>effectSize = TRUE</code>. Każda zaznaczona opcja dopisuje do funkcji jeden argument.']],
  big3:[['Proszę policzyć w konsoli średni stres kobiet i mężczyzn.',()=>`Wystarczy <code>tapply(dane$stres, dane$plec, mean)</code>. Kobiety mają średnio ${pl(ANS.stK[0])}, a mężczyźni ${pl(ANS.stM[0])}.`],
    ['Proszę uruchomić <code>t.test(stres ~ plec, data = dane)</code>. Który test R liczy domyślnie?',()=>`Test Welcha (t = ${pl(ANS.tw.t)}, df = ${pl(ANS.tw.df)}). Dokładnie ten sam wynik pokazuje Jamovi po zaznaczeniu Welcha.`],
    ['Jak w R policzyć klasyczny test t Studenta?',()=>`Trzeba dopisać <code>var.equal = TRUE</code>. Wychodzi t = ${pl(ANS.ts.t)} przy df = ${ANS.ts.df}.`],
    ['Proszę uruchomić <code>cor.test(dane$samoocena, dane$satysfakcja)</code> i porównać wynik z tym, co wyszło przy hipotezie H2.',()=>`r = ${pl(ANS.r1,3)}, dokładnie tyle samo co w Jamovi.`],
-   ['Proszę uruchomić <code>summary(lm(satysfakcja ~ samoocena + wsparcie + stres, data = dane))</code>. Gdzie znajduje się R²?',()=>`W wierszu „Multiple R-squared” (${pl(ANS.reg.R2,4).replace(',','.')}). Wynik jest taki sam jak w Jamovi.`]]};
+   ['Proszę uruchomić <code>summary(lm(satysfakcja ~ samoocena + wsparcie + stres, data = dane))</code>. Gdzie znajduje się skorygowane R²?',()=>`W tym samym wierszu co „Multiple R-squared”, jako „Adjusted R-squared” (${pl(ANS.reg.adj,4).replace(',','.')}). Wynik jest taki sam jak w Jamovi.`]]};
 
 function TaskBox(host){const key=host.dataset.t;const T=TASKS[key];const min=+(host.dataset.min||5);
   host.innerHTML=`<div class="tb"><ol class="tbList"></ol><div class="tbSide"><div class="timer"></div>${host.dataset.file!=='0'?'<p class="hint" style="font-size:.75em">Pracujemy na pliku <b>warsztat_jamovi.omv</b>.</p>':''}<button type="button" class="btn tbAll">Pokaż wszystkie odpowiedzi</button></div></div>`;
