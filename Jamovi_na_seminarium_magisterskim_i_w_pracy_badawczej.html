@@ -653,6 +653,12 @@ html:not(.static) .static-only{display:none!important}
 .ctT th.l{text-align:left!important}
 .ctT tr.msOn td{background:#eaf5ec}.msK{color:#3e6da9;font-weight:700}
 .mmLive{font-size:.68em;line-height:1.45;background:#f3f6fb;border-left:4px solid #3e6da9;padding:6px 10px;margin:6px 0}.mmLive small{display:block;margin-top:4px;color:#555}
+/* bootstrap: kolumna z danymi dopasowana do tabeli, nagłówki mogą się łamać */
+.bs2{grid-template-columns:max-content minmax(0,1fr) minmax(0,1.15fr)!important}
+.bs2 > .bsCol:first-child{max-width:34vw}
+.bsT th{white-space:normal!important;vertical-align:bottom;line-height:1.15}
+.bs2 .bsT{table-layout:auto}
+.bs2 > .bsCol{overflow:hidden}
 </style>
 
 </head>
